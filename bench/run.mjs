@@ -18,31 +18,16 @@ import { request } from "node:http";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import {
-  CLIENT_CPUS, PORT, ROOT, TARGET_CPUS, TARGET_IP, dsh, dshAsync, targetUrl, containersOf, edgeBase, targetBase, log, loadResult, memoryNow, oha, posts, restartTarget, saveResult,
-  serviceContainer, sh, shAsync, sleep, startEdge, startSampler, startTarget, stopTarget, waitFor,
+  POST, PORT, ROOT, ROUTES, TARGET_CPUS, TARGET_IP, dsh, dshAsync, targetUrl, containersOf, edgeBase, targetBase, log, loadResult, memoryNow, oha, posts, restartTarget, saveResult,
+  pinToClientCpus, serviceContainer, sh, sleep, startEdge, startSampler, startTarget, stopTarget, waitFor,
 } from "./lib.mjs";
 import { select } from "./targets.mjs";
 
-// Pin the harness (and the browsers it launches) to the client cores, away from the target.
-if (!process.env.WFB_PINNED) {
-  const { spawnSync } = await import("node:child_process");
-  const r = spawnSync("taskset", ["-c", CLIENT_CPUS, process.execPath, ...process.argv.slice(1)], {
-    stdio: "inherit", env: { ...process.env, WFB_PINNED: "1" },
-  });
-  process.exit(r.status ?? 1);
-}
+pinToClientCpus();
 
 const DURATION = Number(process.env.WFB_DURATION || 20);
 const CONCURRENCY = (process.env.WFB_CONCURRENCY || "10,100").split(",").map(Number);
 const SOAK = Number(process.env.WFB_SOAK || 180);
-const POST = `/blog/${posts[0].slug}`;
-const ROUTES = {
-  home: "/",
-  blog: "/blog",
-  post: POST,
-  filtered: "/blog?q=the&tag=go",
-  notFound: "/this-page-does-not-exist",
-};
 const median = (xs) => {
   const v = xs.filter((x) => x != null && !Number.isNaN(x)).sort((a, b) => a - b);
   if (!v.length) return null;
