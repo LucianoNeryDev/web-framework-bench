@@ -220,7 +220,7 @@ export async function startEdge() {
   writeFileSync(conf, edgeConf(), { mode: 0o644 });
   ensureNetwork(sh);
   sh(`docker run -d --name ${EDGE} --log-driver none --network ${NET} --cpuset-cpus ${CLIENT_CPUS} -p 127.0.0.1:${EDGE_PORT}:8080 ` +
-    `-v ${conf}:/etc/nginx/conf.d/default.conf:ro nginx:1.30-alpine`);
+    `-v ${conf}:/etc/nginx/conf.d/default.conf:ro nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce`);
   await waitFor(`http://127.0.0.1:${EDGE_PORT}/`);
 }
 
