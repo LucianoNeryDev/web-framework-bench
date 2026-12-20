@@ -1,0 +1,954 @@
+{
+  "target": "go",
+  "phase": "equivalence",
+  "at": "2026-12-20T08:35:03.163Z",
+  "reference": "static-html",
+  "serverReference": "go",
+  "compared": 55,
+  "ok": true,
+  "failures": [],
+  "notes": [
+    "/: charset utf-8, reference none",
+    "/blog: charset utf-8, reference none",
+    "/about: charset utf-8, reference none",
+    "/blog/rethinking-connection-pooling-on-a-small-budget: charset utf-8, reference none",
+    "/blog/simplifying-error-budgets-on-a-small-budget: charset utf-8, reference none",
+    "/blog/untangling-structured-logging-from-first-principles: charset utf-8, reference none",
+    "/blog/debugging-dependency-updates-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/debugging-tls-termination-in-production: charset utf-8, reference none",
+    "/blog/shipping-background-jobs-without-downtime: charset utf-8, reference none",
+    "/blog/simplifying-structured-logging-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/automating-background-jobs-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/simplifying-service-workers-without-downtime: charset utf-8, reference none",
+    "/blog/simplifying-feature-flags-in-production: charset utf-8, reference none",
+    "/blog/hardening-css-container-queries-under-load: charset utf-8, reference none",
+    "/blog/profiling-structured-logging-from-first-principles: charset utf-8, reference none",
+    "/blog/replacing-css-container-queries-at-the-edge: charset utf-8, reference none",
+    "/blog/hardening-feature-flags-the-boring-way: charset utf-8, reference none",
+    "/blog/hardening-error-budgets-on-a-small-budget: charset utf-8, reference none",
+    "/blog/simplifying-structured-logging-with-fewer-moving-parts: charset utf-8, reference none",
+    "/blog/hardening-a-flaky-integration-test-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/untangling-database-migrations-under-load: charset utf-8, reference none",
+    "/blog/debugging-rate-limiting-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/shipping-a-memory-leak-the-boring-way: charset utf-8, reference none",
+    "/blog/replacing-a-flaky-integration-test-on-a-small-budget: charset utf-8, reference none",
+    "/blog/profiling-dependency-updates-on-a-small-budget: charset utf-8, reference none",
+    "/blog/replacing-a-flaky-integration-test-in-production: charset utf-8, reference none",
+    "/blog/profiling-container-images-at-the-edge: charset utf-8, reference none",
+    "/blog/simplifying-service-workers-from-first-principles: charset utf-8, reference none",
+    "/blog/rethinking-a-slow-query-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/simplifying-connection-pooling-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/hardening-cold-starts-under-load: charset utf-8, reference none",
+    "/blog/shipping-the-build-pipeline-on-a-small-budget: charset utf-8, reference none",
+    "/blog/debugging-connection-pooling-without-downtime: charset utf-8, reference none",
+    "/blog/shipping-background-jobs-the-boring-way: charset utf-8, reference none",
+    "/blog/profiling-image-optimisation-from-first-principles: charset utf-8, reference none",
+    "/blog/profiling-database-migrations-from-first-principles: charset utf-8, reference none",
+    "/blog/automating-image-optimisation-on-a-small-budget: charset utf-8, reference none",
+    "/blog/profiling-feature-flags-step-by-step: charset utf-8, reference none",
+    "/blog/simplifying-error-budgets-after-a-long-weekend: charset utf-8, reference none",
+    "/blog/shipping-a-flaky-integration-test-without-downtime: charset utf-8, reference none",
+    "/blog/measuring-background-jobs-from-first-principles: charset utf-8, reference none",
+    "/blog/replacing-a-memory-leak-with-fewer-moving-parts: charset utf-8, reference none",
+    "/blog/profiling-image-optimisation-the-boring-way: charset utf-8, reference none",
+    "/this-page-does-not-exist: charset utf-8, reference none",
+    "/blog/this-post-does-not-exist: charset utf-8, reference none",
+    "/rss.xml: content type application/rss+xml, reference text/xml",
+    "/rss.xml: charset utf-8, reference none",
+    "/sitemap.xml: content type application/xml, reference text/xml",
+    "/sitemap.xml: charset utf-8, reference none"
+  ],
+  "fingerprint": {
+    "base": "http://127.0.0.1:18999",
+    "serverMode": true,
+    "urls": {
+      "/": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "b7d6b4ebb5c50555",
+          "description": "51fc636d0ad9ea0b",
+          "canonical": "8a5edab282632443",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "4431610d989e94ee",
+          "mainLinks": "a239256234c34522",
+          "mainImages": "788e7c8d435383e1"
+        }
+      },
+      "/blog": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "8866a0f73de4b510",
+          "description": "7d4677357a56ca3c",
+          "canonical": "8caafe4386f95803",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "68928791d0225a22",
+          "mainLinks": "a594ded32c4ae933",
+          "mainImages": "3dacadf8eede5574"
+        }
+      },
+      "/about": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "529373f177763b83",
+          "description": "8fc6deabf7bb02a3",
+          "canonical": "979bddc4a8caafdd",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "ce98c846d8c5b937",
+          "mainLinks": "c179e6f890aeb5a6",
+          "mainImages": "2a52fed4e836b196"
+        }
+      },
+      "/blog/rethinking-connection-pooling-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "4120090afe15334f",
+          "description": "8c8c36703ebec5d7",
+          "canonical": "a891c73a6aafb756",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "707675250245a8f2",
+          "mainLinks": "5a5568f43759147c",
+          "mainImages": "a61611f7f06fffff"
+        }
+      },
+      "/blog/simplifying-error-budgets-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "c33d1eabd90a1bee",
+          "description": "8b42c6bc32479611",
+          "canonical": "535f22ae3ce4f71d",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "6fce8b1b1a93f1fb",
+          "mainLinks": "e13ec4cff9c3b885",
+          "mainImages": "900da8b1362d6c1a"
+        }
+      },
+      "/blog/untangling-structured-logging-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "1ee7c547a655ae26",
+          "description": "ab5d5d129f39eef0",
+          "canonical": "ca7615bc54229865",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "1611cbfc0ba86742",
+          "mainLinks": "ea49d0bd3ba7608b",
+          "mainImages": "c79947212f688fcb"
+        }
+      },
+      "/blog/debugging-dependency-updates-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "edd0286efe0814e9",
+          "description": "60d5c8b138aefed3",
+          "canonical": "701af463d485e85d",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "396e2ca8d3da6081",
+          "mainLinks": "3ec409c84fa85f5a",
+          "mainImages": "4514f99daa195c03"
+        }
+      },
+      "/blog/debugging-tls-termination-in-production": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "846e361da029f497",
+          "description": "977764731487c83c",
+          "canonical": "513738150139b645",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "5bf21163fc71106b",
+          "mainLinks": "84e86b884be1c33f",
+          "mainImages": "8da22b21a38870d4"
+        }
+      },
+      "/blog/shipping-background-jobs-without-downtime": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "182fefc32cd2f2bd",
+          "description": "60821f1cbb67d8a9",
+          "canonical": "1584a25ea22bd168",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "e40631f7cf5863d2",
+          "mainLinks": "c0e05440b7ca12f0",
+          "mainImages": "f9e0fb4c6947ad27"
+        }
+      },
+      "/blog/simplifying-structured-logging-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "6771ad4414c710bd",
+          "description": "8e8f76cf881a6363",
+          "canonical": "63e99a4809364582",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "76ca52ae2db42e1e",
+          "mainLinks": "eecab7758aedaa61",
+          "mainImages": "55dd6442c28f4efb"
+        }
+      },
+      "/blog/automating-background-jobs-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "6943c1ef7ce20956",
+          "description": "9289699d0e8f6fac",
+          "canonical": "41f43f4f81e64126",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "02b1f4b3b3bb3745",
+          "mainLinks": "2487b7f6cc08fe45",
+          "mainImages": "54227d57932b12e9"
+        }
+      },
+      "/blog/simplifying-service-workers-without-downtime": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "9ba46dc2cfeec3e5",
+          "description": "363e3d0e82c6f134",
+          "canonical": "a19f33de1c789579",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "1266e0dace32598f",
+          "mainLinks": "60c1152b08e0a6ac",
+          "mainImages": "c7cf2ba15080ada5"
+        }
+      },
+      "/blog/simplifying-feature-flags-in-production": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "2aa4b3108c1ed790",
+          "description": "0f1528919141c530",
+          "canonical": "c1804e2649967297",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "9b0f7a65f3102303",
+          "mainLinks": "48a8769b397a8878",
+          "mainImages": "b9ee5a4962e9d5cc"
+        }
+      },
+      "/blog/hardening-css-container-queries-under-load": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "09af3dd76bbb403b",
+          "description": "a0d7ee954209f8ec",
+          "canonical": "ab08cc032e1a0fba",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "f9cc5242835fb0c2",
+          "mainLinks": "2db85f05af280d55",
+          "mainImages": "9f402b331b76558b"
+        }
+      },
+      "/blog/profiling-structured-logging-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "32cbad8d547ceb07",
+          "description": "be6c7cf9d896597b",
+          "canonical": "78471a3c0e924dc4",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "a9266786edd84747",
+          "mainLinks": "d9921e88f62d2066",
+          "mainImages": "e5057b16f356add9"
+        }
+      },
+      "/blog/replacing-css-container-queries-at-the-edge": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "0f7404c2b338d764",
+          "description": "ad235e594c1093d0",
+          "canonical": "65fc6965b92c1d87",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "589bfc5ebe136508",
+          "mainLinks": "5397f3028c27cc19",
+          "mainImages": "cd2ade3ac0167a88"
+        }
+      },
+      "/blog/hardening-feature-flags-the-boring-way": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "0000ec18b7529f4b",
+          "description": "4ab52d25482e8319",
+          "canonical": "f6cf1bf3983f1601",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "ed172ef7fa8af3fe",
+          "mainLinks": "30a3addf98432fdb",
+          "mainImages": "bc4ff37986f6a11d"
+        }
+      },
+      "/blog/hardening-error-budgets-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "a81830c699686ab6",
+          "description": "a425348adc02c217",
+          "canonical": "59587587a0d92e8d",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "3420c94261780f74",
+          "mainLinks": "22bd3319dbf4103e",
+          "mainImages": "749ec371773062a5"
+        }
+      },
+      "/blog/simplifying-structured-logging-with-fewer-moving-parts": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "3867518bb8419238",
+          "description": "29a0126a171134c2",
+          "canonical": "35cbca14d56b40a7",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "9aa9c377d4209d1a",
+          "mainLinks": "5e0cd7201423ff59",
+          "mainImages": "44f820c3acec3d35"
+        }
+      },
+      "/blog/hardening-a-flaky-integration-test-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "1a5e64e43309b1c2",
+          "description": "0f737f4d60ddb3f0",
+          "canonical": "4f5ba340a1c1d256",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "a470f6ee49d04341",
+          "mainLinks": "64cbc14b7b5d7a8d",
+          "mainImages": "429c539e2d35f2ce"
+        }
+      },
+      "/blog/untangling-database-migrations-under-load": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "a2e2071ce444e699",
+          "description": "7b55d4826c789cbf",
+          "canonical": "d8b890394d067465",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "fc4860b0d6d2f5d5",
+          "mainLinks": "acc027506567b633",
+          "mainImages": "5011b55c2cb2d8f0"
+        }
+      },
+      "/blog/debugging-rate-limiting-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "fcd69a6ebc8b3adf",
+          "description": "4374d8d3530e0dc7",
+          "canonical": "9a055b2fc3195583",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "0fdb537dd0678287",
+          "mainLinks": "a7e5f60a930ff257",
+          "mainImages": "af9253353d5eb9e5"
+        }
+      },
+      "/blog/shipping-a-memory-leak-the-boring-way": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "b01f840844f0819d",
+          "description": "1e4cf30d0ce3fe62",
+          "canonical": "24fa9984c46ae9d3",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "50e1a0259e621c98",
+          "mainLinks": "e8704565449c3627",
+          "mainImages": "8fd1ef4aa55ca525"
+        }
+      },
+      "/blog/replacing-a-flaky-integration-test-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "a5da7baeac289fc6",
+          "description": "9f8b090980d826cf",
+          "canonical": "d78b85120cf68016",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "f974feaeefdac1ec",
+          "mainLinks": "4cec4c6733cdb946",
+          "mainImages": "2ef887200c99141f"
+        }
+      },
+      "/blog/profiling-dependency-updates-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "990cc86bbb606824",
+          "description": "66a2c296dfaa9027",
+          "canonical": "7919c8ded3ee52ab",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "02753cdb97cf033c",
+          "mainLinks": "51de3486c3e1355d",
+          "mainImages": "283b6b578ab4a165"
+        }
+      },
+      "/blog/replacing-a-flaky-integration-test-in-production": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "ca3c8981f06e4b9e",
+          "description": "b51574a12c1e318e",
+          "canonical": "ffe73ba37d7f2320",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "22b15467c57938e8",
+          "mainLinks": "44fa7f58372efeb8",
+          "mainImages": "36459ad9d3da8310"
+        }
+      },
+      "/blog/profiling-container-images-at-the-edge": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "92e5a4f4745261c0",
+          "description": "113d25618840fe17",
+          "canonical": "675ce0aec8795170",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "9c00fa8106b73765",
+          "mainLinks": "a12869448660aaf3",
+          "mainImages": "77ff1341269721c0"
+        }
+      },
+      "/blog/simplifying-service-workers-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "40a4fb2a9d7f10e1",
+          "description": "1e1de2cc962fd381",
+          "canonical": "398535a21f0493b5",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "00b7cc42c11c12e2",
+          "mainLinks": "7d89312802609a5b",
+          "mainImages": "697e855006a0d6b4"
+        }
+      },
+      "/blog/rethinking-a-slow-query-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "4b17af4826468abb",
+          "description": "e371bbf9247b4522",
+          "canonical": "6e6d4ec056c850b2",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "4e9fd0b145f522dc",
+          "mainLinks": "53081c626c0d34e0",
+          "mainImages": "3b5e16d61613e940"
+        }
+      },
+      "/blog/simplifying-connection-pooling-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "c3e36214321bbe49",
+          "description": "2d2e70bdbd307977",
+          "canonical": "d3a534f3469f9750",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "28be559b11d6dfd5",
+          "mainLinks": "343b98a34b711b03",
+          "mainImages": "3d64a8033e78a4bd"
+        }
+      },
+      "/blog/hardening-cold-starts-under-load": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "96812d51795a99d3",
+          "description": "6eec8d36fce4f3fa",
+          "canonical": "7f91ec9bc8116c67",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "78556061f04bbefc",
+          "mainLinks": "71abaf1dfec5bb57",
+          "mainImages": "f12f314972eb3108"
+        }
+      },
+      "/blog/shipping-the-build-pipeline-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "fbac106e4b9ce2fc",
+          "description": "05d80775d9f7a180",
+          "canonical": "bf639449722895cd",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "c427bb2ca30039c4",
+          "mainLinks": "9cc343099b301a4f",
+          "mainImages": "a703ba5af2a9765f"
+        }
+      },
+      "/blog/debugging-connection-pooling-without-downtime": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "47d6a4fcde3ab2ef",
+          "description": "3631312184e5eba1",
+          "canonical": "4e4df8b303d5bef3",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "0a9f2ae9ff0a7588",
+          "mainLinks": "a4198b1a2958f1e8",
+          "mainImages": "528c5c6e068a2bac"
+        }
+      },
+      "/blog/shipping-background-jobs-the-boring-way": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "5652cdb1136f9be2",
+          "description": "21a22078e4a117ff",
+          "canonical": "db4a27099de86055",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "273481c3bf652a74",
+          "mainLinks": "4688a815a6d6b5aa",
+          "mainImages": "08effd1291c91c48"
+        }
+      },
+      "/blog/profiling-image-optimisation-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "eaa85fe487baf0bd",
+          "description": "53bb914f91a35e55",
+          "canonical": "15bf47fe787f7b53",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "75532149287ff808",
+          "mainLinks": "b8713d1c04768aff",
+          "mainImages": "5a813c919de315c7"
+        }
+      },
+      "/blog/profiling-database-migrations-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "1602a80d93f38cf2",
+          "description": "21c167bfbf17f8d8",
+          "canonical": "bad2c8fdea2d6c32",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "ce0ceb2fe976eccf",
+          "mainLinks": "e516d6051701d5c1",
+          "mainImages": "2eeaa9c60f28d040"
+        }
+      },
+      "/blog/automating-image-optimisation-on-a-small-budget": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "cefea751b1e8792f",
+          "description": "f3a1f5a99e1855d4",
+          "canonical": "fdb4c61635d51389",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "6ea2d37125615faf",
+          "mainLinks": "daeb1f870ddd9a29",
+          "mainImages": "eda0121132181a29"
+        }
+      },
+      "/blog/profiling-feature-flags-step-by-step": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "821911234c2409b1",
+          "description": "ea02683acb184081",
+          "canonical": "48c51268ac1b9d23",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "12fc2fa987e4fbd2",
+          "mainLinks": "62c8215f16d9f9f8",
+          "mainImages": "ae52d9022e8b5af1"
+        }
+      },
+      "/blog/simplifying-error-budgets-after-a-long-weekend": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "221feba81679c1b8",
+          "description": "835c126f8704a269",
+          "canonical": "68f66ff17e0b0eef",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "dbceea426fba8680",
+          "mainLinks": "4e15ac95acde4d7b",
+          "mainImages": "69801e39064a8274"
+        }
+      },
+      "/blog/shipping-a-flaky-integration-test-without-downtime": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "1dcc844cd2ad75d1",
+          "description": "969536fec776237d",
+          "canonical": "362e8eff0016ec6b",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "096c5fd530ec2db9",
+          "mainLinks": "eb8ad46bc43da15d",
+          "mainImages": "8097471e2e93aab1"
+        }
+      },
+      "/blog/measuring-background-jobs-from-first-principles": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "2f8afd29b46195f1",
+          "description": "9289699d0e8f6fac",
+          "canonical": "ae20fb1cae8086a4",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "dbadf00940ee17d2",
+          "mainLinks": "576e66a8a804bea5",
+          "mainImages": "b72a4d5ffc1643a5"
+        }
+      },
+      "/blog/replacing-a-memory-leak-with-fewer-moving-parts": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "06c9e1a396adae16",
+          "description": "7757ce7533d2964a",
+          "canonical": "118007ae31de0987",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "9634705c94e2539e",
+          "mainLinks": "c1144ec2cee03c55",
+          "mainImages": "cd537b637bca00db"
+        }
+      },
+      "/blog/profiling-image-optimisation-the-boring-way": {
+        "kind": "html",
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "1a66ebb1ceaa89f0",
+          "description": "720c46f5bc4d8a53",
+          "canonical": "06588d157d707257",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "fd3092c6bc71243a",
+          "mainLinks": "660f85811ba9aad1",
+          "mainImages": "62921993703ed46b"
+        }
+      },
+      "/this-page-does-not-exist": {
+        "kind": "html",
+        "status": 404,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "466885855b2d6160",
+          "description": "3a467ad945ebde41",
+          "canonical": "316556f0cdc8d53b",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "7237ebc256b96d81",
+          "mainLinks": "8068ee95affd9273",
+          "mainImages": "4f53cda18c2baa0c"
+        }
+      },
+      "/blog/this-post-does-not-exist": {
+        "kind": "html",
+        "status": 404,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "466885855b2d6160",
+          "description": "3a467ad945ebde41",
+          "canonical": "316556f0cdc8d53b",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "7237ebc256b96d81",
+          "mainLinks": "8068ee95affd9273",
+          "mainImages": "4f53cda18c2baa0c"
+        }
+      },
+      "/rss.xml": {
+        "kind": "rss",
+        "status": 200,
+        "type": "application/rss+xml",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "items": "81d4f5bed7bc3da1"
+        }
+      },
+      "/sitemap.xml": {
+        "kind": "sitemap",
+        "status": 200,
+        "type": "application/xml",
+        "charset": "utf-8",
+        "location": null,
+        "sitemap": [
+          "/",
+          "/about",
+          "/blog",
+          "/blog/automating-background-jobs-after-a-long-weekend",
+          "/blog/automating-image-optimisation-on-a-small-budget",
+          "/blog/debugging-connection-pooling-without-downtime",
+          "/blog/debugging-dependency-updates-after-a-long-weekend",
+          "/blog/debugging-rate-limiting-after-a-long-weekend",
+          "/blog/debugging-tls-termination-in-production",
+          "/blog/hardening-a-flaky-integration-test-after-a-long-weekend",
+          "/blog/hardening-cold-starts-under-load",
+          "/blog/hardening-css-container-queries-under-load",
+          "/blog/hardening-error-budgets-on-a-small-budget",
+          "/blog/hardening-feature-flags-the-boring-way",
+          "/blog/measuring-background-jobs-from-first-principles",
+          "/blog/profiling-container-images-at-the-edge",
+          "/blog/profiling-database-migrations-from-first-principles",
+          "/blog/profiling-dependency-updates-on-a-small-budget",
+          "/blog/profiling-feature-flags-step-by-step",
+          "/blog/profiling-image-optimisation-from-first-principles",
+          "/blog/profiling-image-optimisation-the-boring-way",
+          "/blog/profiling-structured-logging-from-first-principles",
+          "/blog/replacing-a-flaky-integration-test-in-production",
+          "/blog/replacing-a-flaky-integration-test-on-a-small-budget",
+          "/blog/replacing-a-memory-leak-with-fewer-moving-parts",
+          "/blog/replacing-css-container-queries-at-the-edge",
+          "/blog/rethinking-a-slow-query-after-a-long-weekend",
+          "/blog/rethinking-connection-pooling-on-a-small-budget",
+          "/blog/shipping-a-flaky-integration-test-without-downtime",
+          "/blog/shipping-a-memory-leak-the-boring-way",
+          "/blog/shipping-background-jobs-the-boring-way",
+          "/blog/shipping-background-jobs-without-downtime",
+          "/blog/shipping-the-build-pipeline-on-a-small-budget",
+          "/blog/simplifying-connection-pooling-after-a-long-weekend",
+          "/blog/simplifying-error-budgets-after-a-long-weekend",
+          "/blog/simplifying-error-budgets-on-a-small-budget",
+          "/blog/simplifying-feature-flags-in-production",
+          "/blog/simplifying-service-workers-from-first-principles",
+          "/blog/simplifying-service-workers-without-downtime",
+          "/blog/simplifying-structured-logging-after-a-long-weekend",
+          "/blog/simplifying-structured-logging-with-fewer-moving-parts",
+          "/blog/untangling-database-migrations-under-load",
+          "/blog/untangling-structured-logging-from-first-principles"
+        ]
+      },
+      "/healthz": {
+        "kind": "status",
+        "status": 200,
+        "type": "text/plain",
+        "charset": "utf-8",
+        "location": null
+      },
+      "/images/hero.webp": {
+        "kind": "bytes",
+        "status": 200,
+        "type": "image/webp",
+        "charset": null,
+        "location": null,
+        "components": {
+          "bytes": "3e8b9cff011f04d3"
+        }
+      },
+      "/images/rethinking-connection-pooling-on-a-small-budget-thumb.webp": {
+        "kind": "bytes",
+        "status": 200,
+        "type": "image/webp",
+        "charset": null,
+        "location": null,
+        "components": {
+          "bytes": "ad5eef5c33d67ffb"
+        }
+      },
+      "/favicon.svg": {
+        "kind": "bytes",
+        "status": 200,
+        "type": "image/svg+xml",
+        "charset": null,
+        "location": null,
+        "components": {
+          "bytes": "52d95c6d47a4af4f"
+        }
+      },
+      "/blog?q=cache": {
+        "kind": "html",
+        "server": true,
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "8866a0f73de4b510",
+          "description": "7d4677357a56ca3c",
+          "canonical": "8caafe4386f95803",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "c6f650b39e2f400f",
+          "mainLinks": "cfe8e8a6db9e2bd4",
+          "mainImages": "10de21dc6adf43ec"
+        }
+      },
+      "/blog?tag=go": {
+        "kind": "html",
+        "server": true,
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "8866a0f73de4b510",
+          "description": "7d4677357a56ca3c",
+          "canonical": "8caafe4386f95803",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "adbd56868bddbf54",
+          "mainLinks": "50180859d39a5ab0",
+          "mainImages": "14a3044e8f162054"
+        }
+      },
+      "/blog?q=the&tag=security": {
+        "kind": "html",
+        "server": true,
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "8866a0f73de4b510",
+          "description": "7d4677357a56ca3c",
+          "canonical": "8caafe4386f95803",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "20a9fbafbb5418f9",
+          "mainLinks": "c2fb3aa5cb693a12",
+          "mainImages": "bba752baeef56b2f"
+        }
+      },
+      "/blog?q=zzzz-no-match": {
+        "kind": "html",
+        "server": true,
+        "status": 200,
+        "type": "text/html",
+        "charset": "utf-8",
+        "location": null,
+        "components": {
+          "title": "8866a0f73de4b510",
+          "description": "7d4677357a56ca3c",
+          "canonical": "8caafe4386f95803",
+          "nav": "559f6198bdf2b85e",
+          "mainText": "ccbd79a4d610e7b8",
+          "mainLinks": "4f53cda18c2baa0c",
+          "mainImages": "4f53cda18c2baa0c"
+        }
+      }
+    }
+  }
+}

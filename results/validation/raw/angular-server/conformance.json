@@ -1,0 +1,9 @@
+{
+  "target": "angular-server",
+  "phase": "conformance",
+  "at": "2026-12-20T08:25:35.609Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}

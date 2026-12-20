@@ -1,0 +1,83 @@
+{
+  "target": "go",
+  "phase": "build",
+  "at": "2026-12-20T08:33:50.627Z",
+  "coldBuildSeconds": 12.2,
+  "runs": [
+    12.188
+  ],
+  "installSeconds": 0.2,
+  "buildSeconds": 10.3,
+  "steps": [
+    {
+      "step": "load build definition from Dockerfile",
+      "seconds": 0
+    },
+    {
+      "step": "load metadata for docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c",
+      "seconds": 0
+    },
+    {
+      "step": "load metadata for gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51",
+      "seconds": 0.3
+    },
+    {
+      "step": "load .dockerignore",
+      "seconds": 0
+    },
+    {
+      "step": "FROM docker.io/library/golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+      "seconds": 0
+    },
+    {
+      "step": "load build context",
+      "seconds": 0
+    },
+    {
+      "step": "COPY apps/go/go.mod ./",
+      "seconds": 0
+    },
+    {
+      "step": "RUN go mod download",
+      "seconds": 0.2
+    },
+    {
+      "step": "COPY apps/go/ ./",
+      "seconds": 0
+    },
+    {
+      "step": "RUN CGO_ENABLED=0 go build -trimpath -ldflags=\"-s -w\" -o /out/server .",
+      "seconds": 10.2
+    },
+    {
+      "step": "COPY shared/public/ /out/public/",
+      "seconds": 0.1
+    },
+    {
+      "step": "COPY content/posts.json /out/posts.json",
+      "seconds": 0
+    },
+    {
+      "step": "RUN chmod -R a+rX /out",
+      "seconds": 0.3
+    },
+    {
+      "step": "COPY --from=build /out/server /app/server",
+      "seconds": 0.1
+    },
+    {
+      "step": "COPY --from=build /out/posts.json /app/posts.json",
+      "seconds": 0
+    },
+    {
+      "step": "COPY --from=build /out/public/ /public/",
+      "seconds": 0
+    }
+  ],
+  "images": [
+    "wfb/go:server"
+  ],
+  "imageMB": 21.5,
+  "outputKB": null,
+  "outputJsKB": null
+}

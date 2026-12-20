@@ -1,0 +1,9 @@
+{
+  "target": "react-router-static",
+  "phase": "conformance",
+  "at": "2026-12-20T08:17:00.575Z",
+  "passed": 1214,
+  "total": 1214,
+  "ok": true,
+  "failures": []
+}

@@ -1,0 +1,71 @@
+{
+  "target": "sveltekit-server",
+  "phase": "build",
+  "at": "2026-12-20T08:34:31.934Z",
+  "coldBuildSeconds": 10.4,
+  "runs": [
+    10.352
+  ],
+  "installSeconds": 3.7,
+  "buildSeconds": 4.8,
+  "steps": [
+    {
+      "step": "load build definition from Dockerfile",
+      "seconds": 0
+    },
+    {
+      "step": "load metadata for docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba",
+      "seconds": 0
+    },
+    {
+      "step": "FROM docker.io/library/node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+      "seconds": 0
+    },
+    {
+      "step": "load build context",
+      "seconds": 0
+    },
+    {
+      "step": "COPY apps/sveltekit/package.json apps/sveltekit/package-lock.json ./",
+      "seconds": 0.8
+    },
+    {
+      "step": "RUN npm ci",
+      "seconds": 3.7
+    },
+    {
+      "step": "COPY apps/sveltekit/ ./",
+      "seconds": 0
+    },
+    {
+      "step": "COPY content/posts.json /repo/content/posts.json",
+      "seconds": 0
+    },
+    {
+      "step": "COPY shared/public/ ./static/",
+      "seconds": 0
+    },
+    {
+      "step": "RUN npm run build",
+      "seconds": 4.7
+    },
+    {
+      "step": "COPY --from=build-server /repo/apps/sveltekit/build ./build",
+      "seconds": 0.1
+    },
+    {
+      "step": "COPY --from=build-server /repo/apps/sveltekit/package.json ./package.json",
+      "seconds": 0
+    },
+    {
+      "step": "RUN chmod -R a+rX /app",
+      "seconds": 0.4
+    }
+  ],
+  "images": [
+    "wfb/sveltekit:server"
+  ],
+  "imageMB": 238.3,
+  "outputKB": null,
+  "outputJsKB": null
+}

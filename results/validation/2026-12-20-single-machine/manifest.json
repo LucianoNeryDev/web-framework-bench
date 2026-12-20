@@ -1,0 +1,698 @@
+{
+  "kind": "wfb-trials",
+  "version": 1,
+  "startedAt": "2026-12-20T08:35:08.101Z",
+  "command": "node bench/trials.mjs --trials 6 --duration 10 --warmup 5 --routes home,blog,post --concurrency 10,50 --out results/validation/2026-12-20-single-machine static-html go go-htmx hugo astro-server sveltekit-server",
+  "config": {
+    "trials": 6,
+    "seed": 2022050190,
+    "duration": 10,
+    "warmup": 5,
+    "cold": 20,
+    "routes": [
+      "home",
+      "blog",
+      "post"
+    ],
+    "concurrency": [
+      10,
+      50
+    ],
+    "cooldown": 2,
+    "targets": [
+      "static-html",
+      "go",
+      "go-htmx",
+      "hugo",
+      "astro-server",
+      "sveltekit-server"
+    ],
+    "routePaths": {
+      "home": "/",
+      "blog": "/blog",
+      "post": "/blog/rethinking-connection-pooling-on-a-small-budget"
+    }
+  },
+  "schedule": [
+    {
+      "round": 1,
+      "target": "static-html",
+      "cells": [
+        "home@50",
+        "blog@50",
+        "post@50",
+        "home@10",
+        "post@10",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 1,
+      "target": "go-htmx",
+      "cells": [
+        "home@10",
+        "home@50",
+        "blog@10",
+        "blog@50",
+        "post@50",
+        "post@10"
+      ]
+    },
+    {
+      "round": 1,
+      "target": "sveltekit-server",
+      "cells": [
+        "post@50",
+        "home@10",
+        "blog@10",
+        "blog@50",
+        "home@50",
+        "post@10"
+      ]
+    },
+    {
+      "round": 1,
+      "target": "go",
+      "cells": [
+        "post@50",
+        "blog@10",
+        "home@50",
+        "home@10",
+        "post@10",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 1,
+      "target": "hugo",
+      "cells": [
+        "blog@10",
+        "blog@50",
+        "home@50",
+        "home@10",
+        "post@10",
+        "post@50"
+      ]
+    },
+    {
+      "round": 1,
+      "target": "astro-server",
+      "cells": [
+        "home@50",
+        "home@10",
+        "post@50",
+        "blog@50",
+        "post@10",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "hugo",
+      "cells": [
+        "post@50",
+        "home@10",
+        "blog@10",
+        "home@50",
+        "post@10",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "go",
+      "cells": [
+        "post@10",
+        "home@10",
+        "blog@10",
+        "home@50",
+        "post@50",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "go-htmx",
+      "cells": [
+        "home@10",
+        "blog@50",
+        "blog@10",
+        "post@50",
+        "post@10",
+        "home@50"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "sveltekit-server",
+      "cells": [
+        "blog@50",
+        "blog@10",
+        "home@50",
+        "home@10",
+        "post@50",
+        "post@10"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "astro-server",
+      "cells": [
+        "post@50",
+        "home@50",
+        "home@10",
+        "post@10",
+        "blog@10",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 2,
+      "target": "static-html",
+      "cells": [
+        "home@50",
+        "post@50",
+        "blog@10",
+        "blog@50",
+        "home@10",
+        "post@10"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "astro-server",
+      "cells": [
+        "blog@50",
+        "post@10",
+        "post@50",
+        "home@50",
+        "home@10",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "sveltekit-server",
+      "cells": [
+        "blog@10",
+        "post@50",
+        "post@10",
+        "home@50",
+        "blog@50",
+        "home@10"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "static-html",
+      "cells": [
+        "blog@10",
+        "post@50",
+        "home@50",
+        "blog@50",
+        "post@10",
+        "home@10"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "go-htmx",
+      "cells": [
+        "blog@50",
+        "home@10",
+        "home@50",
+        "post@10",
+        "blog@10",
+        "post@50"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "hugo",
+      "cells": [
+        "blog@10",
+        "blog@50",
+        "home@50",
+        "post@10",
+        "home@10",
+        "post@50"
+      ]
+    },
+    {
+      "round": 3,
+      "target": "go",
+      "cells": [
+        "post@10",
+        "home@50",
+        "blog@50",
+        "blog@10",
+        "home@10",
+        "post@50"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "astro-server",
+      "cells": [
+        "home@10",
+        "home@50",
+        "blog@50",
+        "post@50",
+        "post@10",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "hugo",
+      "cells": [
+        "post@10",
+        "post@50",
+        "blog@50",
+        "home@10",
+        "blog@10",
+        "home@50"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "go",
+      "cells": [
+        "post@10",
+        "blog@50",
+        "home@50",
+        "post@50",
+        "home@10",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "go-htmx",
+      "cells": [
+        "post@10",
+        "home@10",
+        "blog@50",
+        "post@50",
+        "blog@10",
+        "home@50"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "static-html",
+      "cells": [
+        "blog@50",
+        "post@10",
+        "blog@10",
+        "home@10",
+        "home@50",
+        "post@50"
+      ]
+    },
+    {
+      "round": 4,
+      "target": "sveltekit-server",
+      "cells": [
+        "post@10",
+        "blog@50",
+        "home@50",
+        "blog@10",
+        "post@50",
+        "home@10"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "go-htmx",
+      "cells": [
+        "home@10",
+        "home@50",
+        "blog@10",
+        "post@50",
+        "post@10",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "hugo",
+      "cells": [
+        "home@10",
+        "blog@10",
+        "home@50",
+        "blog@50",
+        "post@50",
+        "post@10"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "astro-server",
+      "cells": [
+        "home@50",
+        "post@10",
+        "home@10",
+        "blog@50",
+        "post@50",
+        "blog@10"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "go",
+      "cells": [
+        "post@10",
+        "home@10",
+        "post@50",
+        "blog@10",
+        "home@50",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "static-html",
+      "cells": [
+        "blog@10",
+        "home@50",
+        "blog@50",
+        "home@10",
+        "post@10",
+        "post@50"
+      ]
+    },
+    {
+      "round": 5,
+      "target": "sveltekit-server",
+      "cells": [
+        "post@50",
+        "blog@50",
+        "blog@10",
+        "post@10",
+        "home@50",
+        "home@10"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "sveltekit-server",
+      "cells": [
+        "post@10",
+        "blog@10",
+        "blog@50",
+        "post@50",
+        "home@50",
+        "home@10"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "static-html",
+      "cells": [
+        "blog@50",
+        "blog@10",
+        "post@50",
+        "home@50",
+        "post@10",
+        "home@10"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "hugo",
+      "cells": [
+        "post@50",
+        "home@50",
+        "blog@10",
+        "blog@50",
+        "home@10",
+        "post@10"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "go-htmx",
+      "cells": [
+        "home@10",
+        "home@50",
+        "blog@10",
+        "post@50",
+        "post@10",
+        "blog@50"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "go",
+      "cells": [
+        "post@10",
+        "post@50",
+        "blog@10",
+        "blog@50",
+        "home@50",
+        "home@10"
+      ]
+    },
+    {
+      "round": 6,
+      "target": "astro-server",
+      "cells": [
+        "blog@10",
+        "blog@50",
+        "home@10",
+        "post@10",
+        "post@50",
+        "home@50"
+      ]
+    }
+  ],
+  "environment": {
+    "capturedAt": "2026-12-20T08:35:08.185Z",
+    "harness": {
+      "gitCommit": "125e7d7ebf37801b3194580f0c874c0a5da61bab",
+      "dirty": false
+    },
+    "topology": "single machine: target and clients pinned to separate CPUs",
+    "pinning": {
+      "targetCpus": "2,3",
+      "clientCpus": "4-7,12-15",
+      "targetMemory": "1g"
+    },
+    "client": {
+      "cpuModel": "AMD Ryzen 7 5825U with Radeon Graphics",
+      "logicalCpus": 16,
+      "kernel": "6.12.95+deb12-amd64",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "governor": "powersave",
+      "boost": "1",
+      "virtualization": "none",
+      "docker": "29.8.0",
+      "cgroup": "cgroup2fs",
+      "memTotalMB": 11363,
+      "node": "v26.8.1",
+      "oha": "oha 1.16.0"
+    },
+    "target": "same machine as the client",
+    "targets": {
+      "static-html": {
+        "app": "static-html",
+        "mode": "static",
+        "images": [
+          {
+            "image": "wfb/static-html:static",
+            "id": "sha256:60c8365df76ba014646b9039c1cad34f86da03f75fcab97493ddb7f1f032e68e",
+            "repoDigests": [
+              "wfb/static-html@sha256:60c8365df76ba014646b9039c1cad34f86da03f75fcab97493ddb7f1f032e68e"
+            ],
+            "created": "2026-12-20T09:33:37.103139198+01:00"
+          }
+        ]
+      },
+      "go": {
+        "app": "go",
+        "mode": "server",
+        "images": [
+          {
+            "image": "wfb/go:server",
+            "id": "sha256:d570f041721e0a673561c927f066303c3b97a305cad40a4e52417708f4b6f6df",
+            "repoDigests": [
+              "wfb/go@sha256:d570f041721e0a673561c927f066303c3b97a305cad40a4e52417708f4b6f6df"
+            ],
+            "created": "2026-12-20T09:33:49.877867753+01:00"
+          }
+        ]
+      },
+      "go-htmx": {
+        "app": "go",
+        "mode": "server",
+        "images": [
+          {
+            "image": "wfb/go:server",
+            "id": "sha256:d570f041721e0a673561c927f066303c3b97a305cad40a4e52417708f4b6f6df",
+            "repoDigests": [
+              "wfb/go@sha256:d570f041721e0a673561c927f066303c3b97a305cad40a4e52417708f4b6f6df"
+            ],
+            "created": "2026-12-20T09:33:49.877867753+01:00"
+          }
+        ]
+      },
+      "hugo": {
+        "app": "hugo",
+        "mode": "static",
+        "images": [
+          {
+            "image": "wfb/hugo:static",
+            "id": "sha256:ab441e3b599e23ea1e8756c17dd9b845232f0c8533dfc015c7cc5b48ad0c004e",
+            "repoDigests": [
+              "wfb/hugo@sha256:ab441e3b599e23ea1e8756c17dd9b845232f0c8533dfc015c7cc5b48ad0c004e"
+            ],
+            "created": "2026-12-20T09:33:53.123230372+01:00"
+          }
+        ]
+      },
+      "astro-server": {
+        "app": "astro",
+        "mode": "server",
+        "images": [
+          {
+            "image": "wfb/astro:server",
+            "id": "sha256:71e177030806d7863d64a0a8e7fbb4bbaf3f721fa705da774779728bd1f7fd6c",
+            "repoDigests": [
+              "wfb/astro@sha256:71e177030806d7863d64a0a8e7fbb4bbaf3f721fa705da774779728bd1f7fd6c"
+            ],
+            "created": "2026-12-20T09:34:11.040825529+01:00"
+          }
+        ]
+      },
+      "sveltekit-server": {
+        "app": "sveltekit",
+        "mode": "server",
+        "images": [
+          {
+            "image": "wfb/sveltekit:server",
+            "id": "sha256:941455274283db1b2de12c1ed14b1c1ab192522df3cfe2f27830453b1b3572ae",
+            "repoDigests": [
+              "wfb/sveltekit@sha256:941455274283db1b2de12c1ed14b1c1ab192522df3cfe2f27830453b1b3572ae"
+            ],
+            "created": "2026-12-20T09:34:31.550083439+01:00"
+          }
+        ]
+      }
+    },
+    "apps": {
+      "static-html": {
+        "frameworks": {},
+        "baseImages": [
+          {
+            "image": "nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "id": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "repoDigests": [
+              "nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+              "mirror.gcr.io/library/nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
+            ],
+            "created": "2026-12-09T21:18:38.413968299Z"
+          }
+        ]
+      },
+      "go": {
+        "frameworks": {},
+        "baseImages": [
+          {
+            "image": "golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+            "id": "sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+            "repoDigests": [
+              "golang@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280",
+              "mirror.gcr.io/library/golang@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+            ],
+            "created": "2026-11-10T18:20:56.574365446Z"
+          },
+          {
+            "image": "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
+            "id": "sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab",
+            "repoDigests": [
+              "gcr.io/distroless/static-debian12@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab"
+            ],
+            "created": "1970-01-01T00:00:00Z"
+          }
+        ]
+      },
+      "hugo": {
+        "frameworks": {},
+        "baseImages": [
+          {
+            "image": "ghcr.io/gohugoio/hugo:v0.169.0@sha256:a146e0639230bbc73358e6563240f0a6103466f0390b80a457c775068ec802a9",
+            "id": "sha256:a146e0639230bbc73358e6563240f0a6103466f0390b80a457c775068ec802a9",
+            "repoDigests": [
+              "ghcr.io/gohugoio/hugo@sha256:a146e0639230bbc73358e6563240f0a6103466f0390b80a457c775068ec802a9"
+            ],
+            "created": "2026-10-27T16:31:09.519527776Z"
+          },
+          {
+            "image": "nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "id": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "repoDigests": [
+              "nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+              "mirror.gcr.io/library/nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
+            ],
+            "created": "2026-12-09T21:18:38.413968299Z"
+          }
+        ]
+      },
+      "astro": {
+        "frameworks": {
+          "astro": "7.4.11",
+          "@astrojs/node": "11.1.12"
+        },
+        "baseImages": [
+          {
+            "image": "node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+            "id": "sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+            "repoDigests": [
+              "node@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+              "mirror.gcr.io/library/node@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e"
+            ],
+            "created": "2026-12-19T02:45:08.068726503Z"
+          },
+          {
+            "image": "nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "id": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "repoDigests": [
+              "nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+              "mirror.gcr.io/library/nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
+            ],
+            "created": "2026-12-09T21:18:38.413968299Z"
+          }
+        ]
+      },
+      "sveltekit": {
+        "frameworks": {
+          "@sveltejs/kit": "3.2.0",
+          "svelte": "5.57.3",
+          "@sveltejs/adapter-node": "6.0.2",
+          "@sveltejs/adapter-static": "4.0.1"
+        },
+        "baseImages": [
+          {
+            "image": "node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+            "id": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+            "repoDigests": [
+              "node@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
+              "mirror.gcr.io/library/node@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
+            ],
+            "created": "2026-12-16T02:46:33.244365145Z"
+          },
+          {
+            "image": "nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "id": "sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+            "repoDigests": [
+              "nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce",
+              "mirror.gcr.io/library/nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"
+            ],
+            "created": "2026-12-09T21:18:38.413968299Z"
+          }
+        ]
+      }
+    }
+  }
+}

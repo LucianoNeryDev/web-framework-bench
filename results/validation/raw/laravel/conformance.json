@@ -1,0 +1,9 @@
+{
+  "target": "laravel",
+  "phase": "conformance",
+  "at": "2026-12-20T08:28:54.737Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}

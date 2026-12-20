@@ -1,0 +1,9 @@
+{
+  "target": "next-server",
+  "phase": "conformance",
+  "at": "2026-12-20T08:27:38.403Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}

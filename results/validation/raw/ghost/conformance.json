@@ -1,0 +1,9 @@
+{
+  "target": "ghost",
+  "phase": "conformance",
+  "at": "2026-12-20T09:37:47.688Z",
+  "passed": 1214,
+  "total": 1214,
+  "ok": true,
+  "failures": []
+}
