@@ -126,7 +126,9 @@ async function build(t) {
     outputKB = +((total - shared) / 1024).toFixed(1);
     outputJsKB = +(Number(dsh(`docker run --rm --entrypoint sh ${t.image} -c "find /usr/share/nginx/html -name '*.js' ! -path '*/app.js' -exec cat {} + | wc -c"`)) / 1024).toFixed(1);
   }
-  dsh("docker builder prune -af >/dev/null 2>&1", { allowFail: true }); // keep the disk from filling; images stay
+  // Keep the benchmark VM's disk from filling; images stay. This drops the whole host's build cache, so on a shared
+  // machine set WFB_KEEP_BUILD_CACHE=1.
+  if (process.env.WFB_KEEP_BUILD_CACHE !== "1") dsh("docker builder prune -af >/dev/null 2>&1", { allowFail: true });
   saveResult(t, "build", {
     coldBuildSeconds: +median(runs).toFixed(1), runs, installSeconds: result.installSeconds, buildSeconds: result.buildSeconds,
     steps: result.steps, images, imageMB, outputKB, outputJsKB,
@@ -519,7 +521,7 @@ async function npmAudit(app) {
 function trivy(images) {
   const totals = { os: { HIGH: 0, CRITICAL: 0 }, lang: { HIGH: 0, CRITICAL: 0 } };
   for (const img of images) {
-    const out = dsh(`docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v wfb-trivy-cache:/root/.cache aquasec/trivy:0.76.2 ` +
+    const out = dsh(`docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v wfb-trivy-cache:/root/.cache aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb ` +
       `image --quiet --format json --scanners vuln --severity HIGH,CRITICAL ${img}`, { allowFail: true, timeout: 20 * 60_000 });
     if (!out) { totals.errors = [...(totals.errors || []), img]; continue; }
     for (const res of JSON.parse(out).Results || []) {

@@ -2,7 +2,7 @@
 #   docker build -f apps/astro/Dockerfile --target static -t wfb/astro:static .
 #   docker build -f apps/astro/Dockerfile --target server -t wfb/astro:server .
 
-FROM node:26-slim AS deps
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS deps
 ENV ASTRO_TELEMETRY_DISABLED=1 NODE_ENV=development
 WORKDIR /app
 COPY apps/astro/package.json apps/astro/package-lock.json ./
@@ -26,12 +26,12 @@ FROM source AS build-server
 ENV WFB_MODE=server
 RUN npx astro build
 
-FROM nginx:1.30-alpine AS static
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS static
 COPY shared/nginx/static.conf /etc/nginx/conf.d/default.conf
 COPY --from=build-static /app/dist/ /usr/share/nginx/html/
 RUN chmod -R a+rX /usr/share/nginx/html
 
-FROM node:26-slim AS server
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS server
 ENV NODE_ENV=production ASTRO_TELEMETRY_DISABLED=1 HOST=0.0.0.0 PORT=8080
 WORKDIR /app
 COPY apps/astro/package.json apps/astro/package-lock.json ./

@@ -5,7 +5,7 @@
 # Run the FPM pair with: docker compose -f apps/laravel/compose.yaml up -d --build --wait
 
 # Production Composer dependencies, with an authoritative classmap.
-FROM composer:2.11.2 AS vendor
+FROM composer:2.11.2@sha256:cd3a90dc5624c59a2f9ddf80dad08569f06416db31de519024f249d63bca554b AS vendor
 WORKDIR /app
 COPY apps/laravel/composer.json apps/laravel/composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
@@ -13,7 +13,7 @@ COPY apps/laravel/ ./
 RUN composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction
 
 # The application: code, a SQLite file seeded at build time, and the config/route/view/event caches.
-FROM php:8.4-fpm-alpine AS server
+FROM php:8.4-fpm-alpine@sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f AS server
 RUN apk add --no-cache fcgi \
  && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY apps/laravel/docker/php.ini $PHP_INI_DIR/conf.d/zz-wfb.ini
@@ -37,7 +37,7 @@ HEALTHCHECK --interval=5s --timeout=3s --start-period=5s --retries=12 \
 EXPOSE 9000
 
 # nginx in front of PHP-FPM, serving shared/public/ directly.
-FROM nginx:1.30-alpine AS nginx
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS nginx
 COPY apps/laravel/docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY shared/public/ /var/www/html/public/
 RUN chmod -R a+rX /var/www/html /etc/nginx/conf.d
@@ -47,7 +47,7 @@ EXPOSE 8080
 
 # Stretch variant: Laravel Octane on FrankenPHP, one container serving everything on 8080.
 # Dependencies come from composer.octane.json / composer.octane.lock (the same lock plus laravel/octane).
-FROM composer:2.11.2 AS vendor-octane
+FROM composer:2.11.2@sha256:cd3a90dc5624c59a2f9ddf80dad08569f06416db31de519024f249d63bca554b AS vendor-octane
 WORKDIR /app
 ENV COMPOSER=composer.octane.json
 COPY apps/laravel/composer.octane.json apps/laravel/composer.octane.lock ./
@@ -55,7 +55,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --pr
 COPY apps/laravel/ ./
 RUN composer dump-autoload --no-dev --no-scripts --classmap-authoritative --no-interaction
 
-FROM dunglas/frankenphp:1.13.5-php8.4-alpine AS server-octane
+FROM dunglas/frankenphp:1.13.5-php8.4-alpine@sha256:7b057eed5b9a1a67e3911ae83015963fc181a0ad886679f8f1b25dabad8873c4 AS server-octane
 # Octane handles signals through ext-pcntl, which the FrankenPHP image does not ship.
 RUN install-php-extensions pcntl
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"

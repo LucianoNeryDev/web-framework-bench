@@ -3,7 +3,7 @@
 #   docker build -f apps/wordpress/Dockerfile --target nginx .       nginx with the same document root and shared/public
 # Normally built through apps/wordpress/compose.yaml.
 
-ARG WORDPRESS_IMAGE=wordpress:7.1.4-php8.5-fpm-alpine
+ARG WORDPRESS_IMAGE=wordpress:7.1.4-php8.5-fpm-alpine@sha256:e3f07024c3576abb0b591e2bb9504032e7fa0783f6e39837f4d9843736ac59e2
 
 # WordPress core without the bundled themes and plugins, and without configuration. Shared by both images; the
 # theme and mu-plugin are copied last in each image so a theme change rebuilds only small layers.
@@ -33,7 +33,7 @@ WORKDIR /var/www/wordpress
 ENTRYPOINT ["wfb-entrypoint.sh"]
 CMD ["php-fpm"]
 
-FROM nginx:1.30-alpine AS nginx
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS nginx
 COPY --from=docroot /var/www/wordpress /var/www/wordpress
 COPY apps/wordpress/docker/nginx/server.conf apps/wordpress/docker/nginx/cached.conf /etc/nginx/wfb/
 COPY apps/wordpress/docker/nginx/05-wfb-cache.sh /docker-entrypoint.d/05-wfb-cache.sh

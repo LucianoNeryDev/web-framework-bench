@@ -3,7 +3,7 @@
 # WFB_CACHE=off: every request runs PHP (target `wordpress`). WFB_CACHE=on: nginx fastcgi_cache (`wordpress-cached`).
 services:
   db:
-    image: mariadb:12.3.3
+    image: mariadb:12.3.3@sha256:4aaf88b3106382c8c18e49f0cec60267be618fc22f858c4503afb2a2555afed3
     environment:
       MARIADB_DATABASE: wordpress
       MARIADB_USER: wordpress

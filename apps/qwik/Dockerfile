@@ -3,7 +3,7 @@
 #   docker build -f apps/qwik/Dockerfile --target server -t wfb/qwik:server .
 
 # --- shared dependency layer ---------------------------------------------------------------------
-FROM node:24-alpine AS base
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 WORKDIR /repo/apps/qwik
 COPY apps/qwik/package.json apps/qwik/package-lock.json ./
 RUN npm ci
@@ -21,7 +21,7 @@ RUN chmod -R a+rX /repo/content /repo/apps/qwik/src /repo/apps/qwik/public /repo
 FROM base AS build-static
 RUN npm run build:static
 
-FROM nginx:1.30-alpine AS static
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS static
 COPY shared/nginx/static.conf /etc/nginx/conf.d/default.conf
 COPY shared/public/ /usr/share/nginx/html/
 COPY --from=build-static /repo/apps/qwik/dist/ /usr/share/nginx/html/
@@ -32,7 +32,7 @@ RUN chmod -R a+rX /usr/share/nginx/html
 FROM base AS build-server
 RUN npm run build:server
 
-FROM node:24-alpine AS server
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS server
 ENV NODE_ENV=production PORT=8080
 WORKDIR /app
 # The generated server entry bundles Qwik itself; only express and undici stay external.
