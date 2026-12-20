@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 mkdir -p results
 LOG=results/run-all.log
 echo "RUN-ALL START $(date -u +%FT%TZ) $*" >> "$LOG"
-for phase in ${WFB_PHASES:-build conformance load lighthouse interact robust code}; do
+for phase in ${WFB_PHASES:-build conformance equivalence load lighthouse interact robust code}; do
   echo "PHASE $phase $(date -u +%FT%TZ)" >> "$LOG"
   node bench/run.mjs "$phase" "$@" >> "$LOG" 2>&1
 done

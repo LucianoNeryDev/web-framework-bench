@@ -4,6 +4,7 @@
 //
 // Phases
 //   conformance  the contract check (must pass before anything is measured)
+//   equivalence  responses fingerprinted and compared with the reference implementation (bench/equivalence.mjs)
 //   build        cold image build time, step split, image and output size
 //   load         throughput, latency and resource use per route and concurrency; cold start and restart
 //   lighthouse   Lighthouse mobile lab metrics through the gzip edge, median of N runs
@@ -21,6 +22,7 @@ import {
   POST, PORT, ROOT, ROUTES, TARGET_CPUS, TARGET_IP, dsh, dshAsync, targetUrl, containersOf, edgeBase, targetBase, log, loadResult, memoryNow, oha, posts, restartTarget, saveResult,
   pinToClientCpus, serviceContainer, sh, sleep, startEdge, startSampler, startTarget, stopTarget, waitFor,
 } from "./lib.mjs";
+import { compare, fingerprint } from "./equivalence.mjs";
 import { select } from "./targets.mjs";
 
 pinToClientCpus();
@@ -48,6 +50,37 @@ async function conformance(t) {
   } finally {
     stopTarget(t);
   }
+}
+
+// --- equivalence -----------------------------------------------------------------------------------
+// Fingerprint the target's responses and compare them with the reference: static-html for every URL, and for the
+// server-side filter URLs (which static targets do not render) a server reference, go by default.
+const EQUIV_REF = process.env.WFB_EQUIV_REF || "static-html";
+const EQUIV_SERVER_REF = process.env.WFB_EQUIV_SERVER_REF || "go";
+
+async function equivalence(t) {
+  await startTarget(t);
+  let fp;
+  try {
+    fp = await fingerprint(targetUrl(), t.server);
+  } finally {
+    stopTarget(t);
+  }
+  const ref = t.id === EQUIV_REF ? fp : loadResult(EQUIV_REF, "equivalence")?.fingerprint;
+  const sref = t.id === EQUIV_SERVER_REF ? fp : loadResult(EQUIV_SERVER_REF, "equivalence")?.fingerprint;
+  if (!ref) throw new Error(`no fingerprint of the reference ${EQUIV_REF} yet; run \`node bench/run.mjs equivalence ${EQUIV_REF}\` first`);
+  const only = (f, server) => f && { ...f, urls: Object.fromEntries(Object.entries(f.urls).filter(([, u]) => !!u.server === server)) };
+  const main = compare(only(ref, false), only(fp, false));
+  const server = t.server && sref ? compare(only(sref, true), only(fp, true)) : null;
+  const failures = [...main.failures, ...(server?.failures ?? [])];
+  const notes = [...main.notes, ...(server?.notes ?? [])];
+  const result = {
+    reference: EQUIV_REF, serverReference: t.server ? (sref ? EQUIV_SERVER_REF : "missing") : null,
+    compared: main.compared + (server?.compared ?? 0), ok: failures.length === 0 && (!t.server || !!sref), failures, notes,
+  };
+  saveResult(t, "equivalence", { ...result, fingerprint: fp });
+  log(`${t.id}: equivalence ${result.ok ? "PASS" : "FAIL"}, ${result.compared} URLs, ${failures.length} differences, ${notes.length} notes`);
+  for (const f of failures.slice(0, 10)) log(`  ${f}`);
 }
 
 // --- build -----------------------------------------------------------------------------------
@@ -512,18 +545,18 @@ async function code(t) {
 
 // --- main ------------------------------------------------------------------------------------
 
-const PHASES = { conformance, build, load, lighthouse, interact, robust, code };
+const PHASES = { conformance, equivalence, build, load, lighthouse, interact, robust, code };
 const [phase, ...ids] = process.argv.slice(2);
 if (!phase || !(phase in PHASES || phase === "all")) {
   console.error(`usage: node bench/run.mjs <${Object.keys(PHASES).join("|")}|all> [target ...]`);
   process.exit(2);
 }
 const list = select(ids);
-const phases = phase === "all" ? ["conformance", "build", "load", "lighthouse", "interact", "robust", "code"] : [phase];
+const phases = phase === "all" ? ["conformance", "equivalence", "build", "load", "lighthouse", "interact", "robust", "code"] : [phase];
 let failed = 0;
 for (const t of list) {
   for (const p of phases) {
-    if (p !== "conformance" && p !== "build" && p !== "code" && loadResult(t.id, "conformance")?.ok === false && !process.env.WFB_FORCE) {
+    if (!["conformance", "equivalence", "build", "code"].includes(p) && loadResult(t.id, "conformance")?.ok === false && !process.env.WFB_FORCE) {
       log(`${t.id}: skipping ${p}, conformance failed (set WFB_FORCE=1 to override)`);
       continue;
     }
