@@ -1,10 +1,14 @@
 // Aggregate results/raw into results/summary.json and docs/results.md.
 //   node bench/report.mjs
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { ROOT, loadResult } from "./lib.mjs";
+import { dirname, join } from "node:path";
+import { RESULTS, ROOT, loadResult } from "./lib.mjs";
 import { targets } from "./targets.mjs";
 
+// With WFB_RESULTS (a local or validation run) every output goes next to that raw directory, never over the
+// published results/ and docs/results.md.
+const OUT = process.env.WFB_RESULTS ? dirname(RESULTS) : join(ROOT, "results");
+const RESULTS_MD = process.env.WFB_RESULTS ? join(OUT, "results.md") : join(ROOT, "docs", "results.md");
 const effortFile = join(ROOT, "results", "effort.json");
 const effort = existsSync(effortFile) ? JSON.parse(readFileSync(effortFile, "utf8")) : {};
 
@@ -29,18 +33,27 @@ const summary = rows.map(({ t, conformance, build, load, lighthouse, interact, r
   code: code && { lines: code.source.lines, files: code.source.files, directDeps: code.dependencies.direct, transitiveDeps: code.dependencies.transitive, npmAudit: code.npmAudit, trivy: code.trivy },
   effort,
 }));
-writeFileSync(join(ROOT, "results", "summary.json"), JSON.stringify(summary, null, 2) + "\n");
+writeFileSync(join(OUT, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
+
+// Every load cell of every target as one flat CSV row, for analysis outside this repository.
+const LOAD_COLS = ["target", "route", "path", "concurrency", "durationSeconds", "rps", "requests", "errors", "non2xx", "successRate", "p50", "p90", "p99", "p999", "max", "mean", "bytesPerReq", "cpuCores", "memPeakMB", "memAvgMB", "memEndMB", "measuredAt"];
+const loadRows = rows.filter((r) => r.load).flatMap(({ t, load }) => Object.entries(load.runs).map(([key, v]) => ({
+  ...v, target: t.id, route: key.split("@")[0], path: v.route, concurrency: v.concurrency, durationSeconds: load.durationSeconds,
+  non2xx: Object.entries(v.status).filter(([c]) => !c.startsWith("2")).reduce((a, [, n]) => a + n, 0), measuredAt: load.at,
+})));
+writeFileSync(join(OUT, "load.csv"), [LOAD_COLS.join(","), ...loadRows.map((r) => LOAD_COLS.map((c) => r[c] ?? "").join(","))].join("\n") + "\n");
 
 // --- markdown ---------------------------------------------------------------------------------
 
 const table = (headers, data) =>
-  [`| ${headers.join(" | ")} |`, `|${headers.map((h, i) => (i === 0 ? "---" : "---:")).join("|")}|`, ...data.map((r) => `| ${r.join(" | ")} |`)].join("\n");
+  [`| ${headers.join(" | ")} |`, `|${headers.map((_, i) => (i === 0 ? "---" : "---:")).join("|")}|`, ...data.map((r) => `| ${r.join(" | ")} |`)].join("\n");
 
-const s = (id) => summary.find((x) => x.id === id);
 const by = (f) => [...summary].sort((a, b) => (f(b) ?? -Infinity) - (f(a) ?? -Infinity));
 
 const md = [];
-md.push("# Results", "", `Generated ${new Date().toISOString().slice(0, 10)} by \`node bench/report.mjs\` from \`results/raw/\`. How each number is produced: [methodology](methodology.md).`, "");
+// Dated by the newest raw result, so regenerating unchanged data leaves the file unchanged.
+const newest = rows.flatMap((r) => ["conformance", "build", "load", "lighthouse", "interact", "robust", "code"].map((p) => r[p]?.at)).filter(Boolean).sort().at(-1) ?? "";
+md.push("# Results", "", `Generated ${newest.slice(0, 10)} by \`node bench/report.mjs\` from \`results/raw/\`. How each number is produced: [methodology](methodology.md).`, "");
 
 md.push("## Overview", "");
 md.push(table(
@@ -123,5 +136,5 @@ if (Object.keys(effort).length) {
   ), "");
 }
 
-writeFileSync(join(ROOT, "docs", "results.md"), md.join("\n") + "\n");
-console.log(`summary for ${summary.length} targets -> results/summary.json, docs/results.md`);
+writeFileSync(RESULTS_MD, md.join("\n") + "\n");
+console.log(`summary for ${summary.length} targets -> ${OUT}/summary.json, ${OUT}/load.csv, ${RESULTS_MD}`);
