@@ -1,11 +1,12 @@
 // Shared harness helpers: shell, container lifecycle, cgroup sampling, result files.
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const RESULTS = join(ROOT, "results", "raw");
+// WFB_RESULTS sends raw results elsewhere, so a local or validation run never overwrites the published ones.
+export const RESULTS = process.env.WFB_RESULTS ? join(ROOT, process.env.WFB_RESULTS) : join(ROOT, "results", "raw");
 export const PORT = 18999; // target, published on the host
 export const EDGE_PORT = 18998; // gzip edge proxy in front of the target, for browser measurements
 export const NET = "wfb-bench";
@@ -30,6 +31,24 @@ const SSH = ["-o", "BatchMode=yes", "-o", "ServerAliveInterval=30"];
 export const targetUrl = () => `http://${TARGET_IP}:${PORT}`;
 
 export const posts = JSON.parse(readFileSync(join(ROOT, "content/posts.json"), "utf8")).posts;
+export const POST = `/blog/${posts[0].slug}`;
+// The routes every load measurement covers: two list pages, one post, a server-side filter and a 404.
+export const ROUTES = {
+  home: "/",
+  blog: "/blog",
+  post: POST,
+  filtered: "/blog?q=the&tag=go",
+  notFound: "/this-page-does-not-exist",
+};
+
+/** Re-run this script under taskset on the client cores, away from the target. Returns only in the pinned child. */
+export function pinToClientCpus() {
+  if (process.env.WFB_PINNED) return;
+  const r = spawnSync("taskset", ["-c", CLIENT_CPUS, process.execPath, ...process.argv.slice(1)], {
+    stdio: "inherit", env: { ...process.env, WFB_PINNED: "1" },
+  });
+  process.exit(r.status ?? 1);
+}
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const log = (...a) => console.error(`[${new Date().toISOString().slice(11, 19)}]`, ...a);
 
@@ -311,7 +330,7 @@ export async function oha(t, path, { concurrency, seconds, urlsFile, extra = "" 
     errors,
     status: codes,
     errorKinds: r.errorDistribution || {},
-    p50: ms(p.p50), p90: ms(p.p90), p99: ms(p.p99), p999: ms(p["p99.9"]),
+    p50: ms(p.p50), p90: ms(p.p90), p95: ms(p.p95), p99: ms(p.p99), p999: ms(p["p99.9"]),
     max: ms(r.summary.slowest), mean: ms(r.summary.average),
     bytesPerReq: r.summary.sizePerRequest ?? null,
   };

@@ -140,7 +140,7 @@ async function run() {
     const body = textOf(doc.querySelector(".post-body")?.innerHTML ?? "");
     check(body === textOf(p.html), `${path}: .post-body text differs from content/posts.json`);
     const bodyHtml = doc.querySelector(".post-body")?.innerHTML ?? "";
-    check((bodyHtml.match(/<pre[\s>][^]*?<code/g) || []).length === (p.html.match(/<pre>/g) || []).length, `${path}: code block count`);
+    check((bodyHtml.match(/<pre[\s>][\s\S]*?<code/g) || []).length === (p.html.match(/<pre>/g) || []).length, `${path}: code block count`);
     const prev = doc.querySelector('.post-nav a[rel="prev"]')?.getAttribute("href");
     const next = doc.querySelector('.post-nav a[rel="next"]')?.getAttribute("href");
     check(prev === (p.prev ? `/blog/${p.prev}` : undefined), `${path}: prev link ${prev}`);
@@ -213,7 +213,6 @@ async function browserChecks() {
     await pw.goto(base + "/blog", { waitUntil: "networkidle" });
     await pw.fill("#q", "cache");
     let want = filterPosts("cache", "");
-    await pw.waitForFunction((n) => document.querySelectorAll("[data-post-list] .card").length >= 0, null);
     await expectEventually(async () => (await visible()) === want.length, `browser /blog: typing "cache" shows ${await visible()} cards, expected ${want.length}`);
     await expectEventually(async () => norm(await countText()) === `Showing ${want.length} of ${posts.length} posts`, `browser /blog: count text after search is "${await countText()}"`);
 
