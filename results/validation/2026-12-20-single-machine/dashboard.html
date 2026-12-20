@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trials: 2026-12-20-single-machine</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #191919; background: #fff; margin: 24px; max-width: 820px; }
+  label { margin-right: 16px; font-size: 14px; }
+  select { font: inherit; }
+  table { border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th, td { padding: 4px 10px; text-align: right; border-bottom: 1px solid #e6e6e6; }
+  th:first-child, td:first-child { text-align: left; }
+  p { color: #666; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1 style="font-size:20px">Trials 2026-12-20-single-machine</h1>
+<p>Each trial is a fresh start of the target. Dot: median over trials; bar: distribution-free confidence interval for the median; circles: each trial. A measurement of these configurations on this machine, not a ranking of frameworks.</p>
+<div><label>Cell <select id="cell"></select></label><label>Metric <select id="metric"></select></label></div>
+<div id="chart"></div>
+<table id="table"></table>
+<p id="env"></p>
+<script type="application/json" id="data">{"title":"2026-12-20-single-machine","labels":{"static-html":"HTML + nginx","go":"Go net/http","go-htmx":"Go + htmx","hugo":"Hugo","astro-server":"Astro (SSR)","sveltekit-server":"SvelteKit (SSR)"},"targets":["static-html","go","go-htmx","hugo","astro-server","sveltekit-server"],"cells":["home@50","blog@50","post@50","home@10","post@10","blog@10"],"routePaths":{"home":"/","blog":"/blog","post":"/blog/rethinking-connection-pooling-on-a-small-budget"},"trials":[{"round":1,"target":"static-html","route":"home","concurrency":50,"rps":26507.4,"p50":1.84,"p95":2.66,"p99":3.02,"errorRate":0,"cpuCores":1.83,"memPeakMB":5.9},{"round":1,"target":"static-html","route":"blog","concurrency":50,"rps":21462.4,"p50":1.87,"p95":5.42,"p99":6.06,"errorRate":0,"cpuCores":1.85,"memPeakMB":6.3},{"round":1,"target":"static-html","route":"post","concurrency":50,"rps":29619.6,"p50":1.68,"p95":2.08,"p99":2.38,"errorRate":0,"cpuCores":1.867,"memPeakMB":6.6},{"round":1,"target":"static-html","route":"home","concurrency":10,"rps":28710.6,"p50":0.34,"p95":0.41,"p99":0.45,"errorRate":0,"cpuCores":1.867,"memPeakMB":6.2},{"round":1,"target":"static-html","route":"post","concurrency":10,"rps":25766.4,"p50":0.36,"p95":0.52,"p99":0.69,"errorRate":0,"cpuCores":1.818,"memPeakMB":5.5},{"round":1,"target":"static-html","route":"blog","concurrency":10,"rps":23397.4,"p50":0.41,"p95":0.58,"p99":0.74,"errorRate":0,"cpuCores":1.792,"memPeakMB":5.7},{"round":1,"target":"go-htmx","route":"home","concurrency":10,"rps":3141.6,"p50":2.77,"p95":6.94,"p99":9.52,"errorRate":0,"cpuCores":1.774,"memPeakMB":11.6},{"round":1,"target":"go-htmx","route":"home","concurrency":50,"rps":3045.1,"p50":12.29,"p95":47.24,"p99":71.76,"errorRate":0,"cpuCores":1.79,"memPeakMB":13.4},{"round":1,"target":"go-htmx","route":"blog","concurrency":10,"rps":619,"p50":13.42,"p95":38.63,"p99":52.94,"errorRate":0,"cpuCores":1.808,"memPeakMB":12.3},{"round":1,"target":"go-htmx","route":"blog","concurrency":50,"rps":625,"p50":39.65,"p95":258.73,"p99":392.12,"errorRate":0,"cpuCores":1.834,"memPeakMB":18.2},{"round":1,"target":"go-htmx","route":"post","concurrency":50,"rps":3451.9,"p50":9.76,"p95":44.54,"p99":67.35,"errorRate":0,"cpuCores":1.767,"memPeakMB":16.1},{"round":1,"target":"go-htmx","route":"post","concurrency":10,"rps":2785.3,"p50":2.88,"p95":8.78,"p99":14.24,"errorRate":0,"cpuCores":1.374,"memPeakMB":15.8},{"round":1,"target":"sveltekit-server","route":"post","concurrency":50,"rps":1375.1,"p50":33.66,"p95":50.58,"p99":66.25,"errorRate":0,"cpuCores":1.272,"memPeakMB":205},{"round":1,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1895.5,"p50":4.25,"p95":9.26,"p99":13.64,"errorRate":0,"cpuCores":1.287,"memPeakMB":201.6},{"round":1,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":807.8,"p50":10.16,"p95":24.21,"p99":29.68,"errorRate":0,"cpuCores":1.211,"memPeakMB":213.5},{"round":1,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":823.3,"p50":56.36,"p95":78.28,"p99":84.63,"errorRate":0,"cpuCores":1.242,"memPeakMB":212.5},{"round":1,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1736,"p50":26.54,"p95":42.25,"p99":47.75,"errorRate":0,"cpuCores":1.274,"memPeakMB":210.8},{"round":1,"target":"sveltekit-server","route":"post","concurrency":10,"rps":1318.7,"p50":6.65,"p95":13.33,"p99":17.32,"errorRate":0,"cpuCores":1.318,"memPeakMB":200},{"round":1,"target":"go","route":"post","concurrency":50,"rps":3224.1,"p50":10.22,"p95":49.44,"p99":78.55,"errorRate":0,"cpuCores":1.791,"memPeakMB":18.9},{"round":1,"target":"go","route":"blog","concurrency":10,"rps":424.7,"p50":19.74,"p95":55.52,"p99":77.11,"errorRate":0,"cpuCores":1.717,"memPeakMB":18.4},{"round":1,"target":"go","route":"home","concurrency":50,"rps":3503.1,"p50":10.94,"p95":41.01,"p99":60.82,"errorRate":0,"cpuCores":1.81,"memPeakMB":19.3},{"round":1,"target":"go","route":"home","concurrency":10,"rps":3242.9,"p50":2.7,"p95":6.88,"p99":9.26,"errorRate":0,"cpuCores":1.777,"memPeakMB":17.9},{"round":1,"target":"go","route":"post","concurrency":10,"rps":2929.4,"p50":2.86,"p95":7.85,"p99":11.98,"errorRate":0,"cpuCores":1.735,"memPeakMB":17.9},{"round":1,"target":"go","route":"blog","concurrency":50,"rps":429.1,"p50":62.68,"p95":366.75,"p99":573.44,"errorRate":0,"cpuCores":1.778,"memPeakMB":21.3},{"round":1,"target":"hugo","route":"blog","concurrency":10,"rps":28861.4,"p50":0.34,"p95":0.41,"p99":0.46,"errorRate":0,"cpuCores":1.869,"memPeakMB":13.1},{"round":1,"target":"hugo","route":"blog","concurrency":50,"rps":28912.6,"p50":1.73,"p95":2.07,"p99":2.27,"errorRate":0,"cpuCores":1.861,"memPeakMB":13.5},{"round":1,"target":"hugo","route":"home","concurrency":50,"rps":30497.2,"p50":1.63,"p95":1.93,"p99":2.19,"errorRate":0,"cpuCores":1.869,"memPeakMB":13.1},{"round":1,"target":"hugo","route":"home","concurrency":10,"rps":30634.9,"p50":0.32,"p95":0.39,"p99":0.45,"errorRate":0,"cpuCores":1.87,"memPeakMB":12.8},{"round":1,"target":"hugo","route":"post","concurrency":10,"rps":30489.6,"p50":0.32,"p95":0.39,"p99":0.44,"errorRate":0,"cpuCores":1.87,"memPeakMB":13.5},{"round":1,"target":"hugo","route":"post","concurrency":50,"rps":30889.4,"p50":1.6,"p95":1.92,"p99":2.13,"errorRate":0,"cpuCores":1.87,"memPeakMB":13.4},{"round":1,"target":"astro-server","route":"home","concurrency":50,"rps":1721.6,"p50":26.77,"p95":44.06,"p99":52.54,"errorRate":0,"cpuCores":1.16,"memPeakMB":188.7},{"round":1,"target":"astro-server","route":"home","concurrency":10,"rps":1586.1,"p50":5.47,"p95":10.73,"p99":21.27,"errorRate":0,"cpuCores":1.183,"memPeakMB":183.4},{"round":1,"target":"astro-server","route":"post","concurrency":50,"rps":1428.3,"p50":32.77,"p95":49.85,"p99":61.51,"errorRate":0,"cpuCores":1.196,"memPeakMB":185.5},{"round":1,"target":"astro-server","route":"blog","concurrency":50,"rps":1174.1,"p50":41.89,"p95":64.34,"p99":82.53,"errorRate":0,"cpuCores":1.099,"memPeakMB":181.6},{"round":1,"target":"astro-server","route":"post","concurrency":10,"rps":1886.1,"p50":4.74,"p95":8.2,"p99":20.28,"errorRate":0,"cpuCores":1.119,"memPeakMB":181.3},{"round":1,"target":"astro-server","route":"blog","concurrency":10,"rps":1218.8,"p50":7.5,"p95":12.42,"p99":24.18,"errorRate":0,"cpuCores":1.125,"memPeakMB":139.9},{"round":2,"target":"hugo","route":"post","concurrency":50,"rps":29226.3,"p50":1.68,"p95":2.11,"p99":2.5,"errorRate":0,"cpuCores":1.864,"memPeakMB":6},{"round":2,"target":"hugo","route":"home","concurrency":10,"rps":24848.5,"p50":0.36,"p95":0.6,"p99":0.73,"errorRate":0,"cpuCores":1.797,"memPeakMB":5.7},{"round":2,"target":"hugo","route":"blog","concurrency":10,"rps":17472.7,"p50":0.54,"p95":0.78,"p99":1.12,"errorRate":0,"cpuCores":1.739,"memPeakMB":5.6},{"round":2,"target":"hugo","route":"home","concurrency":50,"rps":18451.3,"p50":2.66,"p95":3.25,"p99":5.14,"errorRate":0,"cpuCores":1.676,"memPeakMB":6.2},{"round":2,"target":"hugo","route":"post","concurrency":10,"rps":17307.5,"p50":0.52,"p95":0.94,"p99":1.41,"errorRate":0,"cpuCores":1.651,"memPeakMB":5.6},{"round":2,"target":"hugo","route":"blog","concurrency":50,"rps":17339.2,"p50":2.81,"p95":3.76,"p99":5.5,"errorRate":0,"cpuCores":1.74,"memPeakMB":6.3},{"round":2,"target":"go","route":"post","concurrency":10,"rps":2702.6,"p50":3.13,"p95":8.4,"p99":13.41,"errorRate":0,"cpuCores":1.687,"memPeakMB":12.2},{"round":2,"target":"go","route":"home","concurrency":10,"rps":2292.9,"p50":3.7,"p95":9.74,"p99":14.46,"errorRate":0,"cpuCores":1.73,"memPeakMB":12},{"round":2,"target":"go","route":"blog","concurrency":10,"rps":355,"p50":23,"p95":68.07,"p99":107.68,"errorRate":0,"cpuCores":1.566,"memPeakMB":12.4},{"round":2,"target":"go","route":"home","concurrency":50,"rps":1620,"p50":20.95,"p95":96.19,"p99":141.08,"errorRate":0,"cpuCores":1.438,"memPeakMB":12.9},{"round":2,"target":"go","route":"post","concurrency":50,"rps":2636.5,"p50":13.06,"p95":58.7,"p99":94.08,"errorRate":0,"cpuCores":1.703,"memPeakMB":13.3},{"round":2,"target":"go","route":"blog","concurrency":50,"rps":573.6,"p50":46.98,"p95":272.09,"p99":414.92,"errorRate":0,"cpuCores":1.829,"memPeakMB":15.7},{"round":2,"target":"go-htmx","route":"home","concurrency":10,"rps":3276.3,"p50":2.69,"p95":6.66,"p99":8.62,"errorRate":0,"cpuCores":1.804,"memPeakMB":15.9},{"round":2,"target":"go-htmx","route":"blog","concurrency":50,"rps":589.5,"p50":42.76,"p95":279.02,"p99":426.74,"errorRate":0,"cpuCores":1.834,"memPeakMB":19.7},{"round":2,"target":"go-htmx","route":"blog","concurrency":10,"rps":559.1,"p50":15.1,"p95":42.07,"p99":59,"errorRate":0,"cpuCores":1.882,"memPeakMB":16.1},{"round":2,"target":"go-htmx","route":"post","concurrency":50,"rps":3447,"p50":10.12,"p95":44.42,"p99":67.75,"errorRate":0,"cpuCores":1.756,"memPeakMB":17.2},{"round":2,"target":"go-htmx","route":"post","concurrency":10,"rps":3606.9,"p50":2.42,"p95":6.14,"p99":8.19,"errorRate":0,"cpuCores":1.774,"memPeakMB":13.9},{"round":2,"target":"go-htmx","route":"home","concurrency":50,"rps":2302.3,"p50":17.4,"p95":57.8,"p99":90.88,"errorRate":0,"cpuCores":1.777,"memPeakMB":14.9},{"round":2,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":438.7,"p50":98.9,"p95":158.44,"p99":232.87,"errorRate":0,"cpuCores":1.265,"memPeakMB":175},{"round":2,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":336,"p50":27.07,"p95":50.75,"p99":64.82,"errorRate":0,"cpuCores":1.297,"memPeakMB":129.2},{"round":2,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1071.1,"p50":44.56,"p95":69.67,"p99":82.9,"errorRate":0,"cpuCores":1.368,"memPeakMB":114.3},{"round":2,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1054.4,"p50":7.91,"p95":18.51,"p99":27.19,"errorRate":0,"cpuCores":1.342,"memPeakMB":110.7},{"round":2,"target":"sveltekit-server","route":"post","concurrency":50,"rps":1049.4,"p50":44.34,"p95":71.38,"p99":84.39,"errorRate":0,"cpuCores":1.304,"memPeakMB":150.8},{"round":2,"target":"sveltekit-server","route":"post","concurrency":10,"rps":1191,"p50":7.28,"p95":15.75,"p99":21.42,"errorRate":0,"cpuCores":1.37,"memPeakMB":148.9},{"round":2,"target":"astro-server","route":"post","concurrency":50,"rps":1744.2,"p50":26.7,"p95":46.34,"p99":59.42,"errorRate":0,"cpuCores":1.158,"memPeakMB":163},{"round":2,"target":"astro-server","route":"home","concurrency":50,"rps":2381.4,"p50":18.33,"p95":35.44,"p99":45.66,"errorRate":0,"cpuCores":1.215,"memPeakMB":164.6},{"round":2,"target":"astro-server","route":"home","concurrency":10,"rps":1477,"p50":5.94,"p95":12.82,"p99":21.42,"errorRate":0,"cpuCores":1.124,"memPeakMB":160.7},{"round":2,"target":"astro-server","route":"post","concurrency":10,"rps":1075.4,"p50":8.32,"p95":14.34,"p99":24.82,"errorRate":0,"cpuCores":1.089,"memPeakMB":137.8},{"round":2,"target":"astro-server","route":"blog","concurrency":10,"rps":708.5,"p50":13.09,"p95":20.91,"p99":33.57,"errorRate":0,"cpuCores":1.072,"memPeakMB":131.9},{"round":2,"target":"astro-server","route":"blog","concurrency":50,"rps":776.2,"p50":60.11,"p95":91.97,"p99":120.32,"errorRate":0,"cpuCores":1.051,"memPeakMB":131},{"round":2,"target":"static-html","route":"home","concurrency":50,"rps":18172.1,"p50":2.67,"p95":3.7,"p99":5.35,"errorRate":0,"cpuCores":1.749,"memPeakMB":12.8},{"round":2,"target":"static-html","route":"post","concurrency":50,"rps":17382.2,"p50":2.81,"p95":3.89,"p99":5.17,"errorRate":0,"cpuCores":1.743,"memPeakMB":13.2},{"round":2,"target":"static-html","route":"blog","concurrency":10,"rps":17017.9,"p50":0.56,"p95":0.82,"p99":1.46,"errorRate":0,"cpuCores":1.705,"memPeakMB":7.8},{"round":2,"target":"static-html","route":"blog","concurrency":50,"rps":17153.4,"p50":2.83,"p95":3.89,"p99":5.64,"errorRate":0,"cpuCores":1.721,"memPeakMB":8},{"round":2,"target":"static-html","route":"home","concurrency":10,"rps":16549.4,"p50":0.57,"p95":0.81,"p99":1.71,"errorRate":0,"cpuCores":1.617,"memPeakMB":8.1},{"round":2,"target":"static-html","route":"post","concurrency":10,"rps":17596.1,"p50":0.52,"p95":0.79,"p99":1.22,"errorRate":0,"cpuCores":1.64,"memPeakMB":7.4},{"round":3,"target":"astro-server","route":"blog","concurrency":50,"rps":1292.3,"p50":32.01,"p95":61.83,"p99":92.61,"errorRate":0,"cpuCores":1.15,"memPeakMB":196.8},{"round":3,"target":"astro-server","route":"post","concurrency":10,"rps":2177.1,"p50":3.7,"p95":7.59,"p99":16.89,"errorRate":0,"cpuCores":1.126,"memPeakMB":197.1},{"round":3,"target":"astro-server","route":"post","concurrency":50,"rps":2141.8,"p50":21.29,"p95":36.8,"p99":43.09,"errorRate":0,"cpuCores":1.153,"memPeakMB":164.9},{"round":3,"target":"astro-server","route":"home","concurrency":50,"rps":2376.4,"p50":19.26,"p95":34.32,"p99":41.67,"errorRate":0,"cpuCores":1.179,"memPeakMB":118},{"round":3,"target":"astro-server","route":"home","concurrency":10,"rps":2428.3,"p50":3.4,"p95":6.73,"p99":16.95,"errorRate":0,"cpuCores":1.167,"memPeakMB":113.7},{"round":3,"target":"astro-server","route":"blog","concurrency":10,"rps":1364.1,"p50":6.65,"p95":10.35,"p99":23.16,"errorRate":0,"cpuCores":1.099,"memPeakMB":106.9},{"round":3,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":699.9,"p50":12.02,"p95":27.28,"p99":34.61,"errorRate":0,"cpuCores":1.232,"memPeakMB":206.2},{"round":3,"target":"sveltekit-server","route":"post","concurrency":50,"rps":1304.2,"p50":35.03,"p95":52.73,"p99":62.22,"errorRate":0,"cpuCores":1.281,"memPeakMB":206.4},{"round":3,"target":"sveltekit-server","route":"post","concurrency":10,"rps":1303.4,"p50":6.85,"p95":13.11,"p99":16.48,"errorRate":0,"cpuCores":1.344,"memPeakMB":200.8},{"round":3,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1668.2,"p50":27.73,"p95":46.29,"p99":53.8,"errorRate":0,"cpuCores":1.29,"memPeakMB":152.3},{"round":3,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":752.6,"p50":60.4,"p95":88.56,"p99":108.83,"errorRate":0,"cpuCores":1.232,"memPeakMB":163.1},{"round":3,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1734.7,"p50":4.81,"p95":10.62,"p99":16.84,"errorRate":0,"cpuCores":1.299,"memPeakMB":162},{"round":3,"target":"static-html","route":"blog","concurrency":10,"rps":25305.7,"p50":0.37,"p95":0.55,"p99":0.8,"errorRate":0,"cpuCores":1.793,"memPeakMB":5.8},{"round":3,"target":"static-html","route":"post","concurrency":50,"rps":23743.9,"p50":2.03,"p95":2.98,"p99":3.75,"errorRate":0,"cpuCores":1.778,"memPeakMB":6},{"round":3,"target":"static-html","route":"home","concurrency":50,"rps":22497.2,"p50":2.13,"p95":3.51,"p99":4.21,"errorRate":0,"cpuCores":1.764,"memPeakMB":6.1},{"round":3,"target":"static-html","route":"blog","concurrency":50,"rps":26701,"p50":1.83,"p95":2.43,"p99":3.12,"errorRate":0,"cpuCores":1.822,"memPeakMB":6.7},{"round":3,"target":"static-html","route":"post","concurrency":10,"rps":24879.8,"p50":0.37,"p95":0.57,"p99":0.78,"errorRate":0,"cpuCores":1.789,"memPeakMB":6.7},{"round":3,"target":"static-html","route":"home","concurrency":10,"rps":21699.3,"p50":0.42,"p95":0.67,"p99":1.25,"errorRate":0,"cpuCores":1.73,"memPeakMB":6.2},{"round":3,"target":"go-htmx","route":"blog","concurrency":50,"rps":500.5,"p50":55.77,"p95":311.33,"p99":481.61,"errorRate":0,"cpuCores":1.794,"memPeakMB":22.5},{"round":3,"target":"go-htmx","route":"home","concurrency":10,"rps":2731.6,"p50":3.19,"p95":8.08,"p99":10.89,"errorRate":0,"cpuCores":1.849,"memPeakMB":19.9},{"round":3,"target":"go-htmx","route":"home","concurrency":50,"rps":2529.7,"p50":16.52,"p95":51.35,"p99":79.12,"errorRate":0,"cpuCores":1.828,"memPeakMB":20.1},{"round":3,"target":"go-htmx","route":"post","concurrency":10,"rps":4097.3,"p50":2.12,"p95":5.41,"p99":7.19,"errorRate":0,"cpuCores":1.787,"memPeakMB":13.3},{"round":3,"target":"go-htmx","route":"blog","concurrency":10,"rps":656,"p50":12.71,"p95":35.2,"p99":49.77,"errorRate":0,"cpuCores":1.818,"memPeakMB":14},{"round":3,"target":"go-htmx","route":"post","concurrency":50,"rps":4040.9,"p50":8.65,"p95":37.42,"p99":58.58,"errorRate":0,"cpuCores":1.798,"memPeakMB":14.3},{"round":3,"target":"hugo","route":"blog","concurrency":10,"rps":29037.2,"p50":0.34,"p95":0.41,"p99":0.44,"errorRate":0,"cpuCores":1.868,"memPeakMB":12.7},{"round":3,"target":"hugo","route":"blog","concurrency":50,"rps":26859.3,"p50":1.81,"p95":2.37,"p99":3.03,"errorRate":0,"cpuCores":1.831,"memPeakMB":13.1},{"round":3,"target":"hugo","route":"home","concurrency":50,"rps":20444.9,"p50":2.35,"p95":3.56,"p99":4.64,"errorRate":0,"cpuCores":1.708,"memPeakMB":7},{"round":3,"target":"hugo","route":"post","concurrency":10,"rps":18367.7,"p50":0.51,"p95":0.79,"p99":1.08,"errorRate":0,"cpuCores":1.743,"memPeakMB":6.2},{"round":3,"target":"hugo","route":"home","concurrency":10,"rps":16085,"p50":0.59,"p95":0.99,"p99":1.61,"errorRate":0,"cpuCores":1.669,"memPeakMB":6.3},{"round":3,"target":"hugo","route":"post","concurrency":50,"rps":17622.6,"p50":2.81,"p95":3.4,"p99":5.5,"errorRate":0,"cpuCores":1.72,"memPeakMB":6.6},{"round":3,"target":"go","route":"post","concurrency":10,"rps":2241.9,"p50":3.48,"p95":11.78,"p99":18.27,"errorRate":0,"cpuCores":1.48,"memPeakMB":17.3},{"round":3,"target":"go","route":"home","concurrency":50,"rps":2166.6,"p50":18.4,"p95":62.45,"p99":93.11,"errorRate":0,"cpuCores":1.748,"memPeakMB":18.7},{"round":3,"target":"go","route":"blog","concurrency":50,"rps":432.5,"p50":66.25,"p95":360.5,"p99":553.59,"errorRate":0,"cpuCores":1.729,"memPeakMB":20.8},{"round":3,"target":"go","route":"blog","concurrency":10,"rps":454,"p50":18.22,"p95":50.97,"p99":74.83,"errorRate":0,"cpuCores":1.818,"memPeakMB":18.3},{"round":3,"target":"go","route":"home","concurrency":10,"rps":2585.1,"p50":3.35,"p95":8.55,"p99":12.04,"errorRate":0,"cpuCores":1.816,"memPeakMB":17.8},{"round":3,"target":"go","route":"post","concurrency":50,"rps":3238.1,"p50":11.32,"p95":45.22,"p99":69.95,"errorRate":0,"cpuCores":1.741,"memPeakMB":18.3},{"round":4,"target":"astro-server","route":"home","concurrency":10,"rps":2190,"p50":4.02,"p95":8.01,"p99":16.54,"errorRate":0,"cpuCores":1.149,"memPeakMB":148.7},{"round":4,"target":"astro-server","route":"home","concurrency":50,"rps":1937.3,"p50":22.08,"p95":42.06,"p99":59.9,"errorRate":0,"cpuCores":1.17,"memPeakMB":161},{"round":4,"target":"astro-server","route":"blog","concurrency":50,"rps":1142.1,"p50":40.58,"p95":66.6,"p99":77.64,"errorRate":0,"cpuCores":1.145,"memPeakMB":203.1},{"round":4,"target":"astro-server","route":"post","concurrency":50,"rps":1987.3,"p50":23.49,"p95":39.83,"p99":47.91,"errorRate":0,"cpuCores":1.18,"memPeakMB":203.8},{"round":4,"target":"astro-server","route":"post","concurrency":10,"rps":2116.9,"p50":4.07,"p95":7.48,"p99":18.55,"errorRate":0,"cpuCores":1.139,"memPeakMB":172.4},{"round":4,"target":"astro-server","route":"blog","concurrency":10,"rps":1360,"p50":6.62,"p95":10.43,"p99":23.2,"errorRate":0,"cpuCores":1.151,"memPeakMB":192.9},{"round":4,"target":"hugo","route":"post","concurrency":10,"rps":19935.1,"p50":0.46,"p95":0.72,"p99":1,"errorRate":0,"cpuCores":1.762,"memPeakMB":12.9},{"round":4,"target":"hugo","route":"post","concurrency":50,"rps":27386,"p50":1.8,"p95":2.34,"p99":2.53,"errorRate":0,"cpuCores":1.854,"memPeakMB":12.7},{"round":4,"target":"hugo","route":"blog","concurrency":50,"rps":17561.6,"p50":2.74,"p95":3.96,"p99":5.6,"errorRate":0,"cpuCores":1.735,"memPeakMB":13.2},{"round":4,"target":"hugo","route":"home","concurrency":10,"rps":24577.9,"p50":0.39,"p95":0.53,"p99":0.64,"errorRate":0,"cpuCores":1.817,"memPeakMB":12.7},{"round":4,"target":"hugo","route":"blog","concurrency":10,"rps":22825,"p50":0.42,"p95":0.59,"p99":0.74,"errorRate":0,"cpuCores":1.813,"memPeakMB":6.4},{"round":4,"target":"hugo","route":"home","concurrency":50,"rps":24723.6,"p50":1.87,"p95":2.98,"p99":3.63,"errorRate":0,"cpuCores":1.809,"memPeakMB":6.5},{"round":4,"target":"go","route":"post","concurrency":10,"rps":3866.4,"p50":2.26,"p95":5.74,"p99":7.67,"errorRate":0,"cpuCores":1.773,"memPeakMB":13.8},{"round":4,"target":"go","route":"blog","concurrency":50,"rps":551.2,"p50":47.73,"p95":284.13,"p99":431.27,"errorRate":0,"cpuCores":1.816,"memPeakMB":17.2},{"round":4,"target":"go","route":"home","concurrency":50,"rps":2664.9,"p50":14.87,"p95":51.28,"p99":75.99,"errorRate":0,"cpuCores":1.742,"memPeakMB":14.3},{"round":4,"target":"go","route":"post","concurrency":50,"rps":3036.8,"p50":12.2,"p95":47.42,"p99":72.07,"errorRate":0,"cpuCores":1.821,"memPeakMB":15.1},{"round":4,"target":"go","route":"home","concurrency":10,"rps":2851,"p50":3.08,"p95":7.69,"p99":10.2,"errorRate":0,"cpuCores":1.856,"memPeakMB":13.7},{"round":4,"target":"go","route":"blog","concurrency":10,"rps":450.1,"p50":18.6,"p95":51.18,"p99":74.16,"errorRate":0,"cpuCores":1.83,"memPeakMB":14},{"round":4,"target":"go-htmx","route":"post","concurrency":10,"rps":3208.4,"p50":2.64,"p95":7.17,"p99":10.02,"errorRate":0,"cpuCores":1.8,"memPeakMB":14.7},{"round":4,"target":"go-htmx","route":"home","concurrency":10,"rps":2684.7,"p50":3.22,"p95":8.18,"p99":11.44,"errorRate":0,"cpuCores":1.83,"memPeakMB":15},{"round":4,"target":"go-htmx","route":"blog","concurrency":50,"rps":497,"p50":61.83,"p95":306.28,"p99":467.35,"errorRate":0,"cpuCores":1.794,"memPeakMB":17.9},{"round":4,"target":"go-htmx","route":"post","concurrency":50,"rps":3523.1,"p50":9.14,"p95":44.78,"p99":67.97,"errorRate":0,"cpuCores":1.781,"memPeakMB":16},{"round":4,"target":"go-htmx","route":"blog","concurrency":10,"rps":499.6,"p50":14.38,"p95":49.78,"p99":92.99,"errorRate":0,"cpuCores":1.536,"memPeakMB":15.3},{"round":4,"target":"go-htmx","route":"home","concurrency":50,"rps":3205,"p50":11.33,"p95":45.6,"p99":70.27,"errorRate":0,"cpuCores":1.768,"memPeakMB":11.1},{"round":4,"target":"static-html","route":"blog","concurrency":50,"rps":24959.7,"p50":1.98,"p95":2.54,"p99":3.04,"errorRate":0,"cpuCores":1.835,"memPeakMB":13.2},{"round":4,"target":"static-html","route":"post","concurrency":10,"rps":17906.5,"p50":0.53,"p95":0.75,"p99":1.04,"errorRate":0,"cpuCores":1.665,"memPeakMB":13},{"round":4,"target":"static-html","route":"blog","concurrency":10,"rps":17492.7,"p50":0.52,"p95":0.78,"p99":1.44,"errorRate":0,"cpuCores":1.704,"memPeakMB":13.4},{"round":4,"target":"static-html","route":"home","concurrency":10,"rps":17339.8,"p50":0.55,"p95":0.8,"p99":1.1,"errorRate":0,"cpuCores":1.649,"memPeakMB":13.1},{"round":4,"target":"static-html","route":"home","concurrency":50,"rps":17390,"p50":2.83,"p95":4.04,"p99":5.37,"errorRate":0,"cpuCores":1.735,"memPeakMB":12.9},{"round":4,"target":"static-html","route":"post","concurrency":50,"rps":17618.2,"p50":2.83,"p95":4,"p99":5.54,"errorRate":0,"cpuCores":1.644,"memPeakMB":13.1},{"round":4,"target":"sveltekit-server","route":"post","concurrency":10,"rps":668.9,"p50":13.53,"p95":25.51,"p99":38.01,"errorRate":0,"cpuCores":1.308,"memPeakMB":110.9},{"round":4,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":392.6,"p50":117.53,"p95":150.45,"p99":261.81,"errorRate":0,"cpuCores":1.104,"memPeakMB":123.7},{"round":4,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1020.4,"p50":45.74,"p95":67.9,"p99":96.02,"errorRate":0,"cpuCores":1.226,"memPeakMB":121},{"round":4,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":471.3,"p50":19.67,"p95":37.45,"p99":47.73,"errorRate":0,"cpuCores":1.204,"memPeakMB":125.5},{"round":4,"target":"sveltekit-server","route":"post","concurrency":50,"rps":983.3,"p50":47.23,"p95":73.49,"p99":89.9,"errorRate":0,"cpuCores":1.208,"memPeakMB":125.9},{"round":4,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1303.8,"p50":6.91,"p95":14.85,"p99":19.96,"errorRate":0,"cpuCores":1.262,"memPeakMB":124.6},{"round":5,"target":"go-htmx","route":"home","concurrency":10,"rps":3196,"p50":2.76,"p95":6.76,"p99":8.85,"errorRate":0,"cpuCores":1.796,"memPeakMB":17.5},{"round":5,"target":"go-htmx","route":"home","concurrency":50,"rps":2896.8,"p50":13.3,"p95":48.56,"p99":76.26,"errorRate":0,"cpuCores":1.789,"memPeakMB":13.3},{"round":5,"target":"go-htmx","route":"blog","concurrency":10,"rps":588.3,"p50":14.27,"p95":39.08,"p99":57.78,"errorRate":0,"cpuCores":1.812,"memPeakMB":13.4},{"round":5,"target":"go-htmx","route":"post","concurrency":50,"rps":3469,"p50":9.61,"p95":43.93,"p99":67.96,"errorRate":0,"cpuCores":1.783,"memPeakMB":12.9},{"round":5,"target":"go-htmx","route":"post","concurrency":10,"rps":3824,"p50":2.26,"p95":5.88,"p99":7.96,"errorRate":0,"cpuCores":1.762,"memPeakMB":11.5},{"round":5,"target":"go-htmx","route":"blog","concurrency":50,"rps":579.3,"p50":47.61,"p95":272.08,"p99":422.24,"errorRate":0,"cpuCores":1.829,"memPeakMB":14.7},{"round":5,"target":"hugo","route":"home","concurrency":10,"rps":27888.1,"p50":0.35,"p95":0.42,"p99":0.48,"errorRate":0,"cpuCores":1.859,"memPeakMB":12.9},{"round":5,"target":"hugo","route":"blog","concurrency":10,"rps":23950.8,"p50":0.39,"p95":0.55,"p99":1.05,"errorRate":0,"cpuCores":1.852,"memPeakMB":13},{"round":5,"target":"hugo","route":"home","concurrency":50,"rps":25984,"p50":1.92,"p95":2.34,"p99":2.67,"errorRate":0,"cpuCores":1.851,"memPeakMB":13.9},{"round":5,"target":"hugo","route":"blog","concurrency":50,"rps":24964.3,"p50":2.01,"p95":2.42,"p99":2.67,"errorRate":0,"cpuCores":1.851,"memPeakMB":13.9},{"round":5,"target":"hugo","route":"post","concurrency":50,"rps":27850.1,"p50":1.79,"p95":2.13,"p99":2.27,"errorRate":0,"cpuCores":1.856,"memPeakMB":13.7},{"round":5,"target":"hugo","route":"post","concurrency":10,"rps":29378.7,"p50":0.33,"p95":0.46,"p99":0.57,"errorRate":0,"cpuCores":1.817,"memPeakMB":6},{"round":5,"target":"astro-server","route":"home","concurrency":50,"rps":1811.2,"p50":25.99,"p95":43.87,"p99":59.05,"errorRate":0,"cpuCores":1.19,"memPeakMB":185.6},{"round":5,"target":"astro-server","route":"post","concurrency":10,"rps":1809.1,"p50":4.93,"p95":8.83,"p99":20.41,"errorRate":0,"cpuCores":1.122,"memPeakMB":180.5},{"round":5,"target":"astro-server","route":"home","concurrency":10,"rps":2131,"p50":4.01,"p95":8.48,"p99":17.09,"errorRate":0,"cpuCores":1.19,"memPeakMB":161.7},{"round":5,"target":"astro-server","route":"blog","concurrency":50,"rps":919.2,"p50":52.34,"p95":86.53,"p99":110.27,"errorRate":0,"cpuCores":1.09,"memPeakMB":178.3},{"round":5,"target":"astro-server","route":"post","concurrency":50,"rps":1611.4,"p50":30.7,"p95":47.63,"p99":58.41,"errorRate":0,"cpuCores":1.191,"memPeakMB":179},{"round":5,"target":"astro-server","route":"blog","concurrency":10,"rps":887.8,"p50":10.41,"p95":18.97,"p99":28.8,"errorRate":0,"cpuCores":1.11,"memPeakMB":176},{"round":5,"target":"go","route":"post","concurrency":10,"rps":2742,"p50":3.06,"p95":8.44,"p99":13.12,"errorRate":0,"cpuCores":1.695,"memPeakMB":17.6},{"round":5,"target":"go","route":"home","concurrency":10,"rps":2793.2,"p50":3.12,"p95":7.91,"p99":10.94,"errorRate":0,"cpuCores":1.755,"memPeakMB":12.4},{"round":5,"target":"go","route":"post","concurrency":50,"rps":3339.3,"p50":10.46,"p95":45.45,"p99":71.35,"errorRate":0,"cpuCores":1.748,"memPeakMB":13.9},{"round":5,"target":"go","route":"blog","concurrency":10,"rps":637.4,"p50":13.01,"p95":36.4,"p99":52.06,"errorRate":0,"cpuCores":1.815,"memPeakMB":12.8},{"round":5,"target":"go","route":"home","concurrency":50,"rps":3223.8,"p50":11.07,"p95":45.85,"p99":71.18,"errorRate":0,"cpuCores":1.791,"memPeakMB":13.5},{"round":5,"target":"go","route":"blog","concurrency":50,"rps":637.4,"p50":40.18,"p95":256.11,"p99":380.78,"errorRate":0,"cpuCores":1.569,"memPeakMB":16},{"round":5,"target":"static-html","route":"blog","concurrency":10,"rps":26518.2,"p50":0.34,"p95":0.58,"p99":0.73,"errorRate":0,"cpuCores":1.812,"memPeakMB":13},{"round":5,"target":"static-html","route":"home","concurrency":50,"rps":18475.1,"p50":2.62,"p95":3.65,"p99":5.06,"errorRate":0,"cpuCores":1.678,"memPeakMB":13.5},{"round":5,"target":"static-html","route":"blog","concurrency":50,"rps":18228.3,"p50":2.68,"p95":3.67,"p99":5.35,"errorRate":0,"cpuCores":1.75,"memPeakMB":13.8},{"round":5,"target":"static-html","route":"home","concurrency":10,"rps":18008.2,"p50":0.53,"p95":0.76,"p99":0.99,"errorRate":0,"cpuCores":1.687,"memPeakMB":13.3},{"round":5,"target":"static-html","route":"post","concurrency":10,"rps":16773.8,"p50":0.55,"p95":0.93,"p99":1.42,"errorRate":0,"cpuCores":1.565,"memPeakMB":13},{"round":5,"target":"static-html","route":"post","concurrency":50,"rps":18484.3,"p50":2.65,"p95":3.63,"p99":5.19,"errorRate":0,"cpuCores":1.681,"memPeakMB":13.5},{"round":5,"target":"sveltekit-server","route":"post","concurrency":50,"rps":752.8,"p50":61.47,"p95":85.38,"p99":125.24,"errorRate":0,"cpuCores":1.231,"memPeakMB":144.3},{"round":5,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":414.6,"p50":112.71,"p95":150.42,"p99":232.47,"errorRate":0,"cpuCores":1.152,"memPeakMB":152.4},{"round":5,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":455.5,"p50":21.03,"p95":38.56,"p99":48.16,"errorRate":0,"cpuCores":1.187,"memPeakMB":171.3},{"round":5,"target":"sveltekit-server","route":"post","concurrency":10,"rps":1059.6,"p50":8.68,"p95":16.52,"p99":22.3,"errorRate":0,"cpuCores":1.287,"memPeakMB":165.8},{"round":5,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1343.3,"p50":34.65,"p95":57.48,"p99":72.38,"errorRate":0,"cpuCores":1.234,"memPeakMB":162.3},{"round":5,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1524,"p50":5.8,"p95":12.43,"p99":18.46,"errorRate":0,"cpuCores":1.259,"memPeakMB":160},{"round":6,"target":"sveltekit-server","route":"post","concurrency":10,"rps":1187.4,"p50":7.37,"p95":14.88,"p99":21.15,"errorRate":0,"cpuCores":1.347,"memPeakMB":138.6},{"round":6,"target":"sveltekit-server","route":"blog","concurrency":10,"rps":671.5,"p50":12.49,"p95":29.41,"p99":36.46,"errorRate":0,"cpuCores":1.251,"memPeakMB":158.3},{"round":6,"target":"sveltekit-server","route":"blog","concurrency":50,"rps":676.2,"p50":69.93,"p95":99.42,"p99":115.85,"errorRate":0,"cpuCores":1.291,"memPeakMB":156.7},{"round":6,"target":"sveltekit-server","route":"post","concurrency":50,"rps":1283.3,"p50":37.1,"p95":52.81,"p99":59.43,"errorRate":0,"cpuCores":1.313,"memPeakMB":156.3},{"round":6,"target":"sveltekit-server","route":"home","concurrency":50,"rps":1686,"p50":26.69,"p95":43.97,"p99":50.63,"errorRate":0,"cpuCores":1.333,"memPeakMB":137},{"round":6,"target":"sveltekit-server","route":"home","concurrency":10,"rps":1719.8,"p50":4.54,"p95":10.9,"p99":16.52,"errorRate":0,"cpuCores":1.318,"memPeakMB":132},{"round":6,"target":"static-html","route":"blog","concurrency":50,"rps":28400.9,"p50":1.74,"p95":2.21,"p99":2.43,"errorRate":0,"cpuCores":1.86,"memPeakMB":12.9},{"round":6,"target":"static-html","route":"blog","concurrency":10,"rps":27351.2,"p50":0.36,"p95":0.44,"p99":0.5,"errorRate":0,"cpuCores":1.858,"memPeakMB":12.5},{"round":6,"target":"static-html","route":"post","concurrency":50,"rps":26820.8,"p50":1.89,"p95":2.33,"p99":2.58,"errorRate":0,"cpuCores":1.854,"memPeakMB":12.8},{"round":6,"target":"static-html","route":"home","concurrency":50,"rps":28433.5,"p50":1.74,"p95":2.25,"p99":2.49,"errorRate":0,"cpuCores":1.857,"memPeakMB":13.3},{"round":6,"target":"static-html","route":"post","concurrency":10,"rps":30013.6,"p50":0.33,"p95":0.4,"p99":0.45,"errorRate":0,"cpuCores":1.867,"memPeakMB":13},{"round":6,"target":"static-html","route":"home","concurrency":10,"rps":25408.1,"p50":0.37,"p95":0.54,"p99":0.74,"errorRate":0,"cpuCores":1.805,"memPeakMB":13},{"round":6,"target":"hugo","route":"post","concurrency":50,"rps":24783.4,"p50":1.99,"p95":2.68,"p99":3.68,"errorRate":0,"cpuCores":1.803,"memPeakMB":6.2},{"round":6,"target":"hugo","route":"home","concurrency":50,"rps":25692.7,"p50":1.88,"p95":2.57,"p99":3.11,"errorRate":0,"cpuCores":1.824,"memPeakMB":5.8},{"round":6,"target":"hugo","route":"blog","concurrency":10,"rps":21523.9,"p50":0.43,"p95":0.67,"p99":1.31,"errorRate":0,"cpuCores":1.733,"memPeakMB":5.9},{"round":6,"target":"hugo","route":"blog","concurrency":50,"rps":20768.3,"p50":2.33,"p95":3.26,"p99":4.46,"errorRate":0,"cpuCores":1.726,"memPeakMB":6},{"round":6,"target":"hugo","route":"home","concurrency":10,"rps":21729.3,"p50":0.42,"p95":0.66,"p99":1.19,"errorRate":0,"cpuCores":1.732,"memPeakMB":5.9},{"round":6,"target":"hugo","route":"post","concurrency":10,"rps":20899.8,"p50":0.44,"p95":0.67,"p99":0.93,"errorRate":0,"cpuCores":1.725,"memPeakMB":5.7},{"round":6,"target":"go-htmx","route":"home","concurrency":10,"rps":3483.1,"p50":2.53,"p95":6.15,"p99":8,"errorRate":0,"cpuCores":1.81,"memPeakMB":17.5},{"round":6,"target":"go-htmx","route":"home","concurrency":50,"rps":3351.3,"p50":11.26,"p95":42.38,"p99":63.13,"errorRate":0,"cpuCores":1.797,"memPeakMB":18.5},{"round":6,"target":"go-htmx","route":"blog","concurrency":10,"rps":672.8,"p50":12.36,"p95":34.58,"p99":47.49,"errorRate":0,"cpuCores":1.822,"memPeakMB":17.8},{"round":6,"target":"go-htmx","route":"post","concurrency":50,"rps":4122.5,"p50":7.7,"p95":38.45,"p99":59.71,"errorRate":0,"cpuCores":1.787,"memPeakMB":18.9},{"round":6,"target":"go-htmx","route":"post","concurrency":10,"rps":4507,"p50":1.92,"p95":4.92,"p99":6.57,"errorRate":0,"cpuCores":1.789,"memPeakMB":17.1},{"round":6,"target":"go-htmx","route":"blog","concurrency":50,"rps":687.2,"p50":37.09,"p95":226.27,"p99":356.51,"errorRate":0,"cpuCores":1.835,"memPeakMB":20.8},{"round":6,"target":"go","route":"post","concurrency":10,"rps":3078.3,"p50":2.68,"p95":7.77,"p99":12.24,"errorRate":0,"cpuCores":1.684,"memPeakMB":10.5},{"round":6,"target":"go","route":"post","concurrency":50,"rps":2864,"p50":12.46,"p95":51.9,"p99":80.81,"errorRate":0,"cpuCores":1.747,"memPeakMB":12},{"round":6,"target":"go","route":"blog","concurrency":10,"rps":481.6,"p50":17.1,"p95":49.53,"p99":71.17,"errorRate":0,"cpuCores":1.789,"memPeakMB":11.5},{"round":6,"target":"go","route":"blog","concurrency":50,"rps":494.1,"p50":58.5,"p95":307.96,"p99":478.84,"errorRate":0,"cpuCores":1.777,"memPeakMB":13.9},{"round":6,"target":"go","route":"home","concurrency":50,"rps":2388.7,"p50":16.47,"p95":58.04,"p99":89.67,"errorRate":0,"cpuCores":1.778,"memPeakMB":12.1},{"round":6,"target":"go","route":"home","concurrency":10,"rps":2691,"p50":3.22,"p95":8.26,"p99":11.32,"errorRate":0,"cpuCores":1.821,"memPeakMB":11.4},{"round":6,"target":"astro-server","route":"blog","concurrency":10,"rps":765.8,"p50":12.12,"p95":19.74,"p99":31.86,"errorRate":0,"cpuCores":1.137,"memPeakMB":172.9},{"round":6,"target":"astro-server","route":"blog","concurrency":50,"rps":997.8,"p50":47.71,"p95":77.34,"p99":104.7,"errorRate":0,"cpuCores":1.088,"memPeakMB":187.8},{"round":6,"target":"astro-server","route":"home","concurrency":10,"rps":1772.5,"p50":4.89,"p95":10.34,"p99":18.98,"errorRate":0,"cpuCores":1.234,"memPeakMB":188.2},{"round":6,"target":"astro-server","route":"post","concurrency":10,"rps":1660.9,"p50":5.46,"p95":9.5,"p99":19.45,"errorRate":0,"cpuCores":1.173,"memPeakMB":150.9},{"round":6,"target":"astro-server","route":"post","concurrency":50,"rps":2314.4,"p50":18.92,"p95":34.48,"p99":43.86,"errorRate":0,"cpuCores":1.171,"memPeakMB":163.6},{"round":6,"target":"astro-server","route":"home","concurrency":50,"rps":2263.4,"p50":18.48,"p95":35.05,"p99":49.48,"errorRate":0,"cpuCores":1.188,"memPeakMB":165.6}],"environment":"single machine: target and clients pinned to separate CPUs; AMD Ryzen 7 5825U with Radeon Graphics; seed 2022050190"}</script>
+<script type="module">
+// Statistics for repeated trials. Pure functions, no I/O; tested in bench/test/stats.test.mjs.
+//
+// The unit of replication is a trial: one fresh start of a target and one measurement of each (route,
+// concurrency) cell. Within a trial oha reports throughput and latency percentiles over tens of thousands of
+// requests; those requests are not independent of each other, so the harness never treats them as samples.
+// Every interval below is computed over trial-level values (one number per trial), see docs/methodology.md.
+
+/** mulberry32: a small, fast, seedable PRNG. Returns a function yielding floats in [0, 1). */
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fisher-Yates shuffle into a new array, driven by `rand` (from rng()). */
+function shuffle(items, rand) {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+const finite = (values) => values.filter((v) => typeof v === "number" && Number.isFinite(v));
+const sorted = (values) => finite(values).sort((a, b) => a - b);
+
+/** Sample quantile with linear interpolation between order statistics (Hyndman and Fan type 7, R's default). */
+function quantile(values, q) {
+  const v = sorted(values);
+  if (!v.length) return null;
+  const h = (v.length - 1) * q;
+  const lo = Math.floor(h);
+  return v[lo] + (h - lo) * ((v[Math.min(lo + 1, v.length - 1)] ?? v[lo]) - v[lo]);
+}
+
+const median = (values) => quantile(values, 0.5);
+
+/** P(X <= k) for X ~ Binomial(n, 1/2), exact. */
+function binomialHalfCdf(k, n) {
+  if (k < 0) return 0;
+  let term = 2 ** -n; // P(X = 0)
+  let sum = term;
+  for (let i = 1; i <= Math.min(k, n); i++) {
+    term = (term * (n - i + 1)) / i;
+    sum += term;
+  }
+  return Math.min(sum, 1);
+}
+
+/**
+ * Distribution-free confidence interval for the population median from order statistics.
+ *
+ * For sorted values x(1) <= ... <= x(n), the interval [x(k), x(n+1-k)] covers the median with probability
+ * 1 - 2 P(Bin(n, 1/2) <= k - 1), assuming only that the values are independent draws from one continuous
+ * distribution. The function picks the narrowest such interval whose coverage is at least `level`. When even
+ * [min, max] falls short (n <= 5 at 95%), it returns [min, max] with its true, lower coverage and
+ * `belowLevel: true`, so a report can say so instead of printing a misleading 95%.
+ */
+function medianCI(values, level = 0.95) {
+  const v = sorted(values);
+  const n = v.length;
+  if (n === 0) return { n, lo: null, hi: null, level: 0, belowLevel: true };
+  if (n === 1) return { n, lo: v[0], hi: v[0], level: 0, belowLevel: true };
+  let best = { k: 1, coverage: 1 - 2 * binomialHalfCdf(0, n) };
+  for (let k = 2; k <= Math.floor(n / 2); k++) {
+    const coverage = 1 - 2 * binomialHalfCdf(k - 1, n);
+    if (coverage < level) break;
+    best = { k, coverage };
+  }
+  return { n, lo: v[best.k - 1], hi: v[n - best.k], level: best.coverage, belowLevel: best.coverage < level };
+}
+
+/** Median, its order-statistic CI, min and max of trial-level values. */
+function summarize(values, level = 0.95) {
+  const v = sorted(values);
+  const ci = medianCI(v, level);
+  return { n: v.length, median: median(v), lo: ci.lo, hi: ci.hi, ciLevel: ci.level, belowLevel: ci.belowLevel, min: v[0] ?? null, max: v.at(-1) ?? null };
+}
+
+/**
+ * Paired comparison of two configurations measured in the same rounds: the ratio a/b within each round, then
+ * the median ratio and its order-statistic CI. Pairing by round removes slow drift of the machine (thermal state,
+ * noisy neighbours) that affects both configurations of a round alike. `a` and `b` map round -> value.
+ */
+function pairedRatio(a, b, level = 0.95) {
+  const ratios = Object.keys(a).filter((r) => r in b && b[r] > 0 && Number.isFinite(a[r])).map((r) => a[r] / b[r]);
+  return summarize(ratios, level);
+}
+
+/**
+ * A randomized complete block design: every round runs each target once, in an order shuffled per round, and
+ * every target's cells in an order shuffled per block. The same seed always yields the same schedule.
+ */
+function schedule({ targets, cells, rounds, seed }) {
+  const rand = rng(seed);
+  const blocks = [];
+  for (let round = 1; round <= rounds; round++) {
+    for (const target of shuffle(targets, rand)) blocks.push({ round, target, cells: shuffle(cells, rand) });
+  }
+  return blocks;
+}
+
+// Static SVG interval charts: one row per configuration, the median of its trials as a dot, the confidence
+// interval as a bar, every trial as a small open circle. No dependencies; tested in bench/test/svg.test.mjs.
+
+const C = { surface: "#ffffff", text: "#191919", muted: "#666666", grid: "#e6e6e6", series: "#257de0" };
+const FONT = "font-family=\"system-ui, -apple-system, 'Segoe UI', sans-serif\"";
+
+const escapeXml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/** Compact number for labels: 18,300 / 1,148 / 90.4 / 3.42. */
+function formatNumber(v) {
+  if (v == null || !Number.isFinite(v)) return "–";
+  const abs = Math.abs(v);
+  const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
+  return v.toLocaleString("en-US", { maximumFractionDigits: digits, minimumFractionDigits: digits });
+}
+
+const formatTick = (v) => (Math.abs(v) >= 1 ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : String(+v.toPrecision(2)));
+
+/** Axis ticks: 1-2-5 steps for linear scales, 1-2-5 per decade for log scales. */
+function ticks(min, max, log) {
+  if (log) {
+    const out = [];
+    for (let e = Math.floor(Math.log10(min)); e <= Math.ceil(Math.log10(max)); e++) {
+      for (const m of [1, 2, 5]) {
+        const v = m * 10 ** e;
+        if (v >= min && v <= max) out.push(v);
+      }
+    }
+    return out;
+  }
+  const span = max - min || 1;
+  const raw = span / 5;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  const out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) out.push(+v.toPrecision(12));
+  return out;
+}
+
+/**
+ * rows: [{ label, median, lo, hi, points: number[] }], sorted as they should appear.
+ * options: title, subtitle, unit (axis label), log (log x-scale), note (footer line).
+ */
+function intervalChart(rows, { title, subtitle = "", unit = "", log = false, note = "" }) {
+  const W = 760, labelW = 210, valueW = 70, padR = 16, rowH = 24, top = subtitle ? 64 : 46, axisH = 34;
+  const plotL = labelW, plotR = W - valueW - padR;
+  const values = rows.flatMap((r) => [r.lo, r.hi, r.median, ...(r.points || [])]).filter((v) => Number.isFinite(v) && (!log || v > 0));
+  let min = values.length ? Math.min(...values) : 0, max = values.length ? Math.max(...values) : 1;
+  if (log) {
+    min = 10 ** Math.floor(Math.log10(min || 1));
+    max = 10 ** Math.ceil(Math.log10(max || 10));
+  } else {
+    min = Math.min(0, min);
+    const t = ticks(min, max * 1.05, false);
+    max = t.at(-1) >= max ? t.at(-1) : max * 1.05;
+  }
+  const x = (v) => (log ? plotL + ((Math.log10(v) - Math.log10(min)) / (Math.log10(max) - Math.log10(min))) * (plotR - plotL) : plotL + ((v - min) / (max - min)) * (plotR - plotL));
+  const plotH = rows.length * rowH;
+  const H = top + plotH + axisH + (note ? 22 : 6);
+  const out = [];
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">`);
+  out.push(`<title id="t">${escapeXml(title)}</title><desc id="d">${escapeXml([subtitle, note].filter(Boolean).join(" "))}</desc>`);
+  out.push(`<rect width="${W}" height="${H}" fill="${C.surface}"/>`);
+  out.push(`<text x="16" y="26" ${FONT} font-size="16" font-weight="600" fill="${C.text}">${escapeXml(title)}</text>`);
+  if (subtitle) out.push(`<text x="16" y="46" ${FONT} font-size="12" fill="${C.muted}">${escapeXml(subtitle)}</text>`);
+  for (const v of ticks(min, max, log)) {
+    const tx = x(v).toFixed(1);
+    out.push(`<line x1="${tx}" x2="${tx}" y1="${top - 4}" y2="${top + plotH}" stroke="${C.grid}" stroke-width="1"/>`);
+    out.push(`<text x="${tx}" y="${top + plotH + 16}" ${FONT} font-size="11" fill="${C.muted}" text-anchor="middle">${escapeXml(formatTick(v))}</text>`);
+  }
+  out.push(`<text x="${((plotL + plotR) / 2).toFixed(1)}" y="${top + plotH + 31}" ${FONT} font-size="11" fill="${C.muted}" text-anchor="middle">${escapeXml(unit)}${log ? " (log scale)" : ""}</text>`);
+  rows.forEach((r, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const tip = `${r.label}: median ${formatNumber(r.median)}${Number.isFinite(r.lo) ? `, interval ${formatNumber(r.lo)}-${formatNumber(r.hi)}` : ""}, n=${(r.points || []).length}`;
+    out.push(`<g><title>${escapeXml(tip)}</title>`);
+    out.push(`<text x="${labelW - 10}" y="${cy + 4}" ${FONT} font-size="12" fill="${C.text}" text-anchor="end">${escapeXml(r.label)}</text>`);
+    if (Number.isFinite(r.lo) && Number.isFinite(r.hi) && (!log || r.lo > 0)) {
+      out.push(`<line x1="${x(r.lo).toFixed(1)}" x2="${x(r.hi).toFixed(1)}" y1="${cy}" y2="${cy}" stroke="${C.series}" stroke-width="2" stroke-linecap="round" opacity="0.55"/>`);
+    }
+    for (const p of r.points || []) {
+      if (Number.isFinite(p) && (!log || p > 0)) out.push(`<circle cx="${x(p).toFixed(1)}" cy="${cy}" r="2.5" fill="none" stroke="${C.series}" stroke-width="1" opacity="0.7"/>`);
+    }
+    if (Number.isFinite(r.median) && (!log || r.median > 0)) {
+      out.push(`<circle cx="${x(r.median).toFixed(1)}" cy="${cy}" r="4.5" fill="${C.series}" stroke="${C.surface}" stroke-width="2"/>`);
+    }
+    out.push(`<text x="${W - padR}" y="${cy + 4}" ${FONT} font-size="12" fill="${C.text}" text-anchor="end">${escapeXml(formatNumber(r.median))}</text>`);
+    out.push(`</g>`);
+  });
+  if (note) out.push(`<text x="16" y="${H - 8}" ${FONT} font-size="11" fill="${C.muted}">${escapeXml(note)}</text>`);
+  out.push(`</svg>`);
+  return out.join("\n") + "\n";
+}
+
+const data = JSON.parse(document.getElementById("data").textContent);
+const metrics = { rps: ["requests per second", true, true], p50: ["p50 latency, ms", true, false], p95: ["p95 latency, ms", true, false], p99: ["p99 latency, ms", true, false], errorRate: ["error rate", false, false], cpuCores: ["CPU cores used", false, true], memPeakMB: ["peak memory, MB", false, false] };
+const cellSel = document.getElementById("cell"), metricSel = document.getElementById("metric");
+for (const c of data.cells) cellSel.add(new Option(c.replace("@", " @ ") + " connections", c));
+for (const m of Object.keys(metrics)) metricSel.add(new Option(metrics[m][0], m));
+function render() {
+  const [route, c] = cellSel.value.split("@");
+  const m = metricSel.value;
+  const [unit, log, desc] = metrics[m];
+  const rows = data.targets.map((id) => {
+    const values = data.trials.filter((r) => r.target === id && r.route === route && r.concurrency === Number(c)).map((r) => r[m]).filter(Number.isFinite);
+    const s = summarize(values);
+    return { label: data.labels[id], median: s.median, lo: s.lo, hi: s.hi, points: values, s };
+  }).sort((a, b) => (desc ? b.median - a.median : a.median - b.median) || 0);
+  const useLog = log && rows.every((r) => !r.points.length || r.points.every((p) => p > 0));
+  document.getElementById("chart").innerHTML = intervalChart(rows, { title: route + " (" + data.routePaths[route] + "), " + c + " connections", unit, log: useLog });
+  document.getElementById("table").innerHTML = "<tr><th>Target</th><th>n</th><th>median</th><th>interval</th><th>level</th><th>min</th><th>max</th></tr>" +
+    rows.map((r) => "<tr><td>" + escapeXml(r.label) + "</td><td>" + r.s.n + "</td><td>" + formatNumber(r.s.median) + "</td><td>" + formatNumber(r.s.lo) + " – " + formatNumber(r.s.hi) + "</td><td>" + (r.s.ciLevel * 100).toFixed(1) + "%</td><td>" + formatNumber(r.s.min) + "</td><td>" + formatNumber(r.s.max) + "</td></tr>").join("");
+}
+cellSel.onchange = metricSel.onchange = render;
+document.getElementById("env").textContent = data.environment;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" role="img" aria-labelledby="t d">
+<title id="t">home (/), 50 connections: throughput</title><desc id="d">dot: median of 6 trials; circles: each trial; bar: 96.9% distribution-free interval for the median single machine: target and clients pinned to separate CPUs. AMD Ryzen 7 5825U with Radeon Graphics</desc>
+<rect width="760" height="264" fill="#ffffff"/>
+<text x="16" y="26" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#191919">home (/), 50 connections: throughput</text>
+<text x="16" y="46" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#666666">dot: median of 6 trials; circles: each trial; bar: 96.9% distribution-free interval for the median</text>
+<line x1="210.0" x2="210.0" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="210.0" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="279.8" x2="279.8" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="279.8" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">2,000</text>
+<line x1="372.2" x2="372.2" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="372.2" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">5,000</text>
+<line x1="442.0" x2="442.0" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="442.0" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">10,000</text>
+<line x1="511.8" x2="511.8" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="511.8" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">20,000</text>
+<line x1="604.2" x2="604.2" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="604.2" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">50,000</text>
+<line x1="674.0" x2="674.0" y1="60" y2="208" stroke="#e6e6e6" stroke-width="1"/>
+<text x="674.0" y="224" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">100,000</text>
+<text x="442.0" y="239" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666" text-anchor="middle">requests per second (log scale)</text>
+<g><title>Hugo: median 25,208, interval 18,451-30,497, n=6</title>
+<text x="200" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">Hugo</text>
+<line x1="503.7" x2="554.3" y1="76" y2="76" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="554.3" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="503.7" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="514.1" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="533.2" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="538.2" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="537.1" cy="76" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="535.2" cy="76" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="80" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">25,208</text>
+</g>
+<g><title>HTML + nginx: median 20,486, interval 17,390-28,434, n=6</title>
+<text x="200" y="104" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">HTML + nginx</text>
+<line x1="497.7" x2="547.3" y1="100" y2="100" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="540.2" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="502.2" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="523.7" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="497.7" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="503.8" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="547.3" cy="100" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="514.3" cy="100" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="104" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">20,486</text>
+</g>
+<g><title>Go + htmx: median 2,971, interval 2,302-3,351, n=6</title>
+<text x="200" y="128" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">Go + htmx</text>
+<line x1="294.0" x2="331.8" y1="124" y2="124" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="322.2" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="294.0" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="303.5" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="327.4" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="317.2" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="331.8" cy="124" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="319.7" cy="124" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="128" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">2,971</text>
+</g>
+<g><title>Go net/http: median 2,527, interval 1,620-3,503, n=6</title>
+<text x="200" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">Go net/http</text>
+<line x1="258.6" x2="336.3" y1="148" y2="148" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="336.3" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="258.6" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="287.9" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="308.8" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="327.9" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="297.7" cy="148" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="303.4" cy="148" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="152" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">2,527</text>
+</g>
+<g><title>Astro (SSR): median 2,100, interval 1,722-2,381, n=6</title>
+<text x="200" y="176" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">Astro (SSR)</text>
+<line x1="264.7" x2="297.4" y1="172" y2="172" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="264.7" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="297.4" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="297.2" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="276.6" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="269.8" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="292.3" cy="172" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="284.8" cy="172" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="176" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">2,100</text>
+</g>
+<g><title>SvelteKit (SSR): median 1,506, interval 1,020-1,736, n=6</title>
+<text x="200" y="200" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">SvelteKit (SSR)</text>
+<line x1="212.0" x2="265.6" y1="196" y2="196" stroke="#257de0" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+<circle cx="265.6" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="216.9" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="261.6" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="212.0" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="239.7" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="262.6" cy="196" r="2.5" fill="none" stroke="#257de0" stroke-width="1" opacity="0.7"/>
+<circle cx="251.2" cy="196" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="744" y="200" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#191919" text-anchor="end">1,506</text>
+</g>
+<text x="16" y="256" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11" fill="#666666">single machine: target and clients pinned to separate CPUs. AMD Ryzen 7 5825U with Radeon Graphics</text>
+</svg>

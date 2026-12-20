@@ -1,0 +1,9 @@
+{
+  "target": "go-htmx",
+  "phase": "conformance",
+  "at": "2026-12-20T08:34:45.777Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}

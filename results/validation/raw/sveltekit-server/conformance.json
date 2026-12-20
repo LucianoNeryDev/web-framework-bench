@@ -1,0 +1,9 @@
+{
+  "target": "sveltekit-server",
+  "phase": "conformance",
+  "at": "2026-12-20T08:35:00.505Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}

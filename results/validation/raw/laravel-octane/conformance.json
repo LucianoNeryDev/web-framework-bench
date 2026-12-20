@@ -1,0 +1,9 @@
+{
+  "target": "laravel-octane",
+  "phase": "conformance",
+  "at": "2026-12-20T08:32:11.787Z",
+  "passed": 1257,
+  "total": 1257,
+  "ok": true,
+  "failures": []
+}
