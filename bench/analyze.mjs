@@ -117,6 +117,8 @@ md.push(`- Per block: fresh start, ${manifest.config.cold} cold sequential reque
 md.push(`- Topology: ${env.topology}. Target CPUs \`${env.pinning.targetCpus}\`, client CPUs \`${env.pinning.clientCpus}\`, ${env.pinning.targetMemory} memory limit per container.`);
 md.push(`- Client machine: ${env.client.cpuModel}, ${env.client.logicalCpus} logical CPUs, ${formatNumber(env.client.memTotalMB)} MB RAM, ${env.client.os}, kernel ${env.client.kernel}, governor ${env.client.governor}, Docker ${env.client.docker}, Node ${env.client.node}, ${env.client.oha}.`);
 if (typeof env.target === "object") md.push(`- Target machine: ${env.target.cpuModel}, ${env.target.logicalCpus} logical CPUs, ${formatNumber(env.target.memTotalMB)} MB RAM, ${env.target.os}, kernel ${env.target.kernel}, Docker ${env.target.docker}.`);
+const loads = blocks.map((b) => Number(b.clientLoadavg?.split(" ")[0])).filter(Number.isFinite);
+if (loads.length) md.push(`- Client 1-minute load average at block start: median ${formatNumber(median(loads))}, range ${formatNumber(Math.min(...loads))}-${formatNumber(Math.max(...loads))} on ${env.client.logicalCpus} logical CPUs (\`blocks.jsonl\`).`);
 md.push(`- Harness commit \`${env.harness.gitCommit?.slice(0, 12)}\`${env.harness.dirty ? " (with uncommitted changes)" : ""}. Image digests and framework versions: \`manifest.json\` → \`environment\`.`, "");
 md.push("Each value is the median over trials with its distribution-free confidence interval in brackets (" +
   (n >= 6 ? "at least 95%" : `${n} trials reach only ${Math.round(summarize(Array.from({ length: n }, (_, i) => i)).ciLevel * 1000) / 10}%, shown as min-max`) +

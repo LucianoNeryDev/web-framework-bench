@@ -28,7 +28,7 @@ import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { captureEnvironment } from "./environment.mjs";
 import {
-  ROOT, ROUTES, containersOf, loadResult, log, memoryNow, oha, pinToClientCpus, sleep, startSampler, startTarget, stopTarget, targetBase,
+  REMOTE, ROOT, ROUTES, containersOf, dsh, sh, loadResult, log, memoryNow, oha, pinToClientCpus, sleep, startSampler, startTarget, stopTarget, targetBase,
 } from "./lib.mjs";
 import { schedule } from "./stats.mjs";
 import { select } from "./targets.mjs";
@@ -108,7 +108,10 @@ let index = 0;
 for (const block of plan) {
   index++;
   const t = targets.find((x) => x.id === block.target);
-  const blockRow = { index, round: block.round, target: t.id, startedAt: new Date().toISOString() };
+  // Load average of the client machine (and of the target machine in two-machine mode) at the start of the block:
+  // on a shared host it shows which blocks ran while something else was busy.
+  const loadavg = (run) => run("cut -d' ' -f1-3 /proc/loadavg", { allowFail: true });
+  const blockRow = { index, round: block.round, target: t.id, startedAt: new Date().toISOString(), clientLoadavg: loadavg(sh), ...(REMOTE && { targetLoadavg: loadavg(dsh) }) };
   log(`[${index}/${plan.length}] round ${block.round}: ${t.id}`);
   try {
     const start = await startTarget(t);
