@@ -74,6 +74,7 @@ async function equivalence(t) {
   const server = t.server && sref ? compare(only(sref, true), only(fp, true)) : null;
   const failures = [...main.failures, ...(server?.failures ?? [])];
   const notes = [...main.notes, ...(server?.notes ?? [])];
+  for (const [path, u] of Object.entries(fp.urls)) if (u.retried) notes.push(`${path}: transport error on the first attempt, retried`);
   const result = {
     reference: EQUIV_REF, serverReference: t.server ? (sref ? EQUIV_SERVER_REF : "missing") : null,
     compared: main.compared + (server?.compared ?? 0), ok: failures.length === 0 && (!t.server || !!sref), failures, notes,

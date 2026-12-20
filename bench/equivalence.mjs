@@ -103,7 +103,14 @@ export async function fingerprint(base, serverMode) {
   for (const u of urlSet(serverMode)) {
     const entry = { kind: u.kind, ...(u.server && { server: true }) };
     try {
-      const res = await fetch(base + u.path, { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+      // One retry on a transport error: the readiness probe can leave a pooled keep-alive socket that the target
+      // (or a proxy restarted with it) has since closed. Recorded, so a flaky target still shows.
+      const get = () => fetch(base + u.path, { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+      const res = await get().catch(async () => {
+        entry.retried = true;
+        await new Promise((r) => setTimeout(r, 200));
+        return get();
+      });
       const buf = Buffer.from(await res.arrayBuffer());
       Object.assign(entry, { status: res.status, ...contentType(res.headers.get("content-type")), location: res.headers.get("location") });
       if (u.kind === "html") entry.components = Object.fromEntries(Object.entries(htmlComponents(buf.toString("utf8"))).map(([k, v]) => [k, sha(v)]));
