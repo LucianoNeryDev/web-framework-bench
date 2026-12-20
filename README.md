@@ -31,9 +31,34 @@ Target VM: `n2-standard-2` (2 vCPU, 8 GB). Load and browsers on a separate VM. F
 
 Server mode renders every page per request with no cache, on purpose: it measures the rendering engine.
 Memory covers every container of the target (database and nginx included). Some frameworks also inline
-script or state into the HTML (Next.js 74 KB, Qwik 63 KB on /blog); see the findings. One run per
-configuration on one small site: read it as a strong hint, not a law. For this kind of site the hint is to
-prerender; the framework then mostly decides how much JavaScript the browser gets. The [findings](docs/findings.md) cover robustness, security, maintainability and what to pick.
+script or state into the HTML (Next.js 74 KB, Qwik 63 KB on /blog); see the findings. The
+[findings](docs/findings.md) cover robustness, security, maintainability and what to pick.
+
+### What these numbers can and cannot tell you
+
+- **One workload, one implementation per stack, two machine types.** A small content site on a 2-vCPU VM.
+  The table describes these configurations under this load, not framework performance in general.
+- **One trial per configuration, in a fixed order.** There are no confidence intervals. The nine static builds
+  serve the same nginx setup and spread by about 10%, so differences smaller than that are not evidence of
+  anything. The large gaps in server mode (Go at 20x Next.js SSR on the post page, cached CMSs at 250-300x
+  uncached) are far outside that spread.
+- **Static rows are probably lower bounds.** Every static build used about 1.47 of the 2 vCPUs under load, which
+  suggests a limit in the network path or the load generator rather than nginx (not tested).
+- **Closed-loop load.** oha keeps 100 connections busy; tail latency under saturation is that of a closed system,
+  not of users arriving at a fixed rate.
+
+For this kind of site the data points one way: prerender, and the framework then mostly decides how much
+JavaScript the browser gets. The [methodology](docs/methodology.md#what-the-data-supports-and-what-it-does-not)
+lists what the data does and does not support.
+
+### Unreleased: repeated trials and equivalence checks
+
+The `dev` branch adds repeated, randomized trials with distribution-free confidence intervals
+(`bench/trials.mjs`, `bench/analyze.mjs`), a cross-stack response equivalence check (`bench/equivalence.mjs`),
+environment capture and digest-pinned images. They have been validated on a single machine only
+([validation run](docs/methodology.md#validation-run-of-the-trials-harness)); the published numbers above
+have not been re-measured with them. A full repeated cloud run needs about 16-18 hours of the two VMs and awaits
+approval.
 
 ## Targets
 
@@ -58,16 +83,26 @@ prerender; the framework then mostly decides how much JavaScript the browser get
 ## Run it yourself
 
 ```bash
-bench/setup.sh                              # harness dependencies, Chromium, oha
+bench/setup.sh                              # harness dependencies, Chromium, oha (checksum verified)
 node bench/run.mjs build static-html        # build one target (or: all)
 node bench/run.mjs conformance static-html  # check it against the contract
 bench/run-all.sh                            # every phase for every target
-node bench/report.mjs                       # regenerate docs/results.md
+node bench/report.mjs                       # regenerate docs/results.md, results/summary.json, results/load.csv
+```
+
+Unreleased, on `dev`:
+
+```bash
+bench/local-run.sh                          # one machine: build, conformance, equivalence, 6 trials, report
+node bench/run.mjs equivalence static-html go astro-server   # compare responses with the reference
+node bench/trials.mjs --trials 6 go astro-server             # randomized repeated trials, seed recorded
+node bench/analyze.mjs results/runs/<time>  # report.md, CSV, SVG charts, dashboard.html
+(cd bench && npm test && npm run lint)      # statistics and equivalence unit tests, lint
 ```
 
 On one machine the target and the load generator share hardware, so the published numbers come from two VMs:
 [`bench/cloud/create-vms.sh`](bench/cloud/create-vms.sh) provisions them on Google Cloud and the harness drives
-the target over SSH. See the [methodology](docs/methodology.md).
+the target over SSH. See the [methodology](docs/methodology.md#reproducing).
 
 The databases and CMS admin accounts in `apps/*/compose.yaml` use throwaway credentials on private Docker
 networks. They exist only to run the benchmark; never reuse them.
@@ -81,7 +116,8 @@ apps/<id>/  one directory per target; NOTES.md in each (except the reference) re
             decisions, deviations and effort
 bench/      conformance check, measurement harness, cloud scripts
 docs/       contract, methodology, research, results, findings
-results/    raw measurements (results/raw/<target>/<phase>.json) and summary.json
+results/    raw measurements (results/raw/<target>/<phase>.json), summary.json and load.csv;
+            results/validation/ holds the single-machine validation of the trials harness
 ```
 
 ## Documentation
