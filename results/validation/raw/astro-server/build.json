@@ -1,0 +1,79 @@
+{
+  "target": "astro-server",
+  "phase": "build",
+  "at": "2026-12-20T08:34:21.537Z",
+  "coldBuildSeconds": 27.1,
+  "runs": [
+    27.147
+  ],
+  "installSeconds": 21.8,
+  "buildSeconds": 4.2,
+  "steps": [
+    {
+      "step": "load build definition from Dockerfile",
+      "seconds": 0
+    },
+    {
+      "step": "load metadata for docker.io/library/node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+      "seconds": 0
+    },
+    {
+      "step": "FROM docker.io/library/node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e",
+      "seconds": 0
+    },
+    {
+      "step": "load build context",
+      "seconds": 0
+    },
+    {
+      "step": "COPY apps/astro/package.json apps/astro/package-lock.json ./",
+      "seconds": 0
+    },
+    {
+      "step": "RUN chmod a+r package.json package-lock.json && npm ci --omit=dev",
+      "seconds": 12.2
+    },
+    {
+      "step": "RUN npm ci",
+      "seconds": 9.6
+    },
+    {
+      "step": "COPY apps/astro/ ./",
+      "seconds": 0.2
+    },
+    {
+      "step": "COPY content/posts.json src/data/posts.json",
+      "seconds": 0.1
+    },
+    {
+      "step": "COPY shared/public/ public/",
+      "seconds": 0.1
+    },
+    {
+      "step": "RUN rm -f public/app.js",
+      "seconds": 0.3
+    },
+    {
+      "step": "RUN chmod -R a+rX public src *.json *.mjs",
+      "seconds": 0.6
+    },
+    {
+      "step": "RUN npx astro build",
+      "seconds": 3.6
+    },
+    {
+      "step": "COPY --from=build-server /app/dist/ ./dist/",
+      "seconds": 0.6
+    },
+    {
+      "step": "RUN chmod -R a+rX /app/dist",
+      "seconds": 0.6
+    }
+  ],
+  "images": [
+    "wfb/astro:server"
+  ],
+  "imageMB": 618.5,
+  "outputKB": null,
+  "outputJsKB": null
+}

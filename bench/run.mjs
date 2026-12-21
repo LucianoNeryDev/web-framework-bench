@@ -4,6 +4,7 @@
 //
 // Phases
 //   conformance  the contract check (must pass before anything is measured)
+//   equivalence  responses fingerprinted and compared with the reference implementation (bench/equivalence.mjs)
 //   build        cold image build time, step split, image and output size
 //   load         throughput, latency and resource use per route and concurrency; cold start and restart
 //   lighthouse   Lighthouse mobile lab metrics through the gzip edge, median of N runs
@@ -18,31 +19,17 @@ import { request } from "node:http";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import {
-  CLIENT_CPUS, PORT, ROOT, TARGET_CPUS, TARGET_IP, dsh, dshAsync, targetUrl, containersOf, edgeBase, targetBase, log, loadResult, memoryNow, oha, posts, restartTarget, saveResult,
-  serviceContainer, sh, shAsync, sleep, startEdge, startSampler, startTarget, stopTarget, waitFor,
+  POST, PORT, ROOT, ROUTES, TARGET_CPUS, TARGET_IP, dsh, dshAsync, targetUrl, containersOf, edgeBase, targetBase, log, loadResult, memoryNow, oha, posts, restartTarget, saveResult,
+  pinToClientCpus, serviceContainer, sh, sleep, startEdge, startSampler, startTarget, stopTarget, waitFor,
 } from "./lib.mjs";
+import { compare, fingerprint } from "./equivalence.mjs";
 import { select } from "./targets.mjs";
 
-// Pin the harness (and the browsers it launches) to the client cores, away from the target.
-if (!process.env.WFB_PINNED) {
-  const { spawnSync } = await import("node:child_process");
-  const r = spawnSync("taskset", ["-c", CLIENT_CPUS, process.execPath, ...process.argv.slice(1)], {
-    stdio: "inherit", env: { ...process.env, WFB_PINNED: "1" },
-  });
-  process.exit(r.status ?? 1);
-}
+pinToClientCpus();
 
 const DURATION = Number(process.env.WFB_DURATION || 20);
 const CONCURRENCY = (process.env.WFB_CONCURRENCY || "10,100").split(",").map(Number);
 const SOAK = Number(process.env.WFB_SOAK || 180);
-const POST = `/blog/${posts[0].slug}`;
-const ROUTES = {
-  home: "/",
-  blog: "/blog",
-  post: POST,
-  filtered: "/blog?q=the&tag=go",
-  notFound: "/this-page-does-not-exist",
-};
 const median = (xs) => {
   const v = xs.filter((x) => x != null && !Number.isNaN(x)).sort((a, b) => a - b);
   if (!v.length) return null;
@@ -63,6 +50,38 @@ async function conformance(t) {
   } finally {
     stopTarget(t);
   }
+}
+
+// --- equivalence -----------------------------------------------------------------------------------
+// Fingerprint the target's responses and compare them with the reference: static-html for every URL, and for the
+// server-side filter URLs (which static targets do not render) a server reference, go by default.
+const EQUIV_REF = process.env.WFB_EQUIV_REF || "static-html";
+const EQUIV_SERVER_REF = process.env.WFB_EQUIV_SERVER_REF || "go";
+
+async function equivalence(t) {
+  await startTarget(t);
+  let fp;
+  try {
+    fp = await fingerprint(targetUrl(), t.server);
+  } finally {
+    stopTarget(t);
+  }
+  const ref = t.id === EQUIV_REF ? fp : loadResult(EQUIV_REF, "equivalence")?.fingerprint;
+  const sref = t.id === EQUIV_SERVER_REF ? fp : loadResult(EQUIV_SERVER_REF, "equivalence")?.fingerprint;
+  if (!ref) throw new Error(`no fingerprint of the reference ${EQUIV_REF} yet; run \`node bench/run.mjs equivalence ${EQUIV_REF}\` first`);
+  const only = (f, server) => f && { ...f, urls: Object.fromEntries(Object.entries(f.urls).filter(([, u]) => !!u.server === server)) };
+  const main = compare(only(ref, false), only(fp, false));
+  const server = t.server && sref ? compare(only(sref, true), only(fp, true)) : null;
+  const failures = [...main.failures, ...(server?.failures ?? [])];
+  const notes = [...main.notes, ...(server?.notes ?? [])];
+  for (const [path, u] of Object.entries(fp.urls)) if (u.retried) notes.push(`${path}: transport error on the first attempt, retried`);
+  const result = {
+    reference: EQUIV_REF, serverReference: t.server ? (sref ? EQUIV_SERVER_REF : "missing") : null,
+    compared: main.compared + (server?.compared ?? 0), ok: failures.length === 0 && (!t.server || !!sref), failures, notes,
+  };
+  saveResult(t, "equivalence", { ...result, fingerprint: fp });
+  log(`${t.id}: equivalence ${result.ok ? "PASS" : "FAIL"}, ${result.compared} URLs, ${failures.length} differences, ${notes.length} notes`);
+  for (const f of failures.slice(0, 10)) log(`  ${f}`);
 }
 
 // --- build -----------------------------------------------------------------------------------
@@ -108,7 +127,9 @@ async function build(t) {
     outputKB = +((total - shared) / 1024).toFixed(1);
     outputJsKB = +(Number(dsh(`docker run --rm --entrypoint sh ${t.image} -c "find /usr/share/nginx/html -name '*.js' ! -path '*/app.js' -exec cat {} + | wc -c"`)) / 1024).toFixed(1);
   }
-  dsh("docker builder prune -af >/dev/null 2>&1", { allowFail: true }); // keep the disk from filling; images stay
+  // Keep the benchmark VM's disk from filling; images stay. This drops the whole host's build cache, so on a shared
+  // machine set WFB_KEEP_BUILD_CACHE=1.
+  if (process.env.WFB_KEEP_BUILD_CACHE !== "1") dsh("docker builder prune -af >/dev/null 2>&1", { allowFail: true });
   saveResult(t, "build", {
     coldBuildSeconds: +median(runs).toFixed(1), runs, installSeconds: result.installSeconds, buildSeconds: result.buildSeconds,
     steps: result.steps, images, imageMB, outputKB, outputJsKB,
@@ -501,7 +522,7 @@ async function npmAudit(app) {
 function trivy(images) {
   const totals = { os: { HIGH: 0, CRITICAL: 0 }, lang: { HIGH: 0, CRITICAL: 0 } };
   for (const img of images) {
-    const out = dsh(`docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v wfb-trivy-cache:/root/.cache aquasec/trivy:0.76.2 ` +
+    const out = dsh(`docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v wfb-trivy-cache:/root/.cache aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb ` +
       `image --quiet --format json --scanners vuln --severity HIGH,CRITICAL ${img}`, { allowFail: true, timeout: 20 * 60_000 });
     if (!out) { totals.errors = [...(totals.errors || []), img]; continue; }
     for (const res of JSON.parse(out).Results || []) {
@@ -527,18 +548,18 @@ async function code(t) {
 
 // --- main ------------------------------------------------------------------------------------
 
-const PHASES = { conformance, build, load, lighthouse, interact, robust, code };
+const PHASES = { conformance, equivalence, build, load, lighthouse, interact, robust, code };
 const [phase, ...ids] = process.argv.slice(2);
 if (!phase || !(phase in PHASES || phase === "all")) {
   console.error(`usage: node bench/run.mjs <${Object.keys(PHASES).join("|")}|all> [target ...]`);
   process.exit(2);
 }
 const list = select(ids);
-const phases = phase === "all" ? ["conformance", "build", "load", "lighthouse", "interact", "robust", "code"] : [phase];
+const phases = phase === "all" ? ["conformance", "equivalence", "build", "load", "lighthouse", "interact", "robust", "code"] : [phase];
 let failed = 0;
 for (const t of list) {
   for (const p of phases) {
-    if (p !== "conformance" && p !== "build" && p !== "code" && loadResult(t.id, "conformance")?.ok === false && !process.env.WFB_FORCE) {
+    if (!["conformance", "equivalence", "build", "code"].includes(p) && loadResult(t.id, "conformance")?.ok === false && !process.env.WFB_FORCE) {
       log(`${t.id}: skipping ${p}, conformance failed (set WFB_FORCE=1 to override)`);
       continue;
     }

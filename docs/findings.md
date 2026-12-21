@@ -142,6 +142,14 @@ Notes on the judgement columns:
 - One run per configuration (median of three Lighthouse and five interaction runs) on cloud VMs that share
   hardware with other tenants. Identical nginx builds spread by about 10% on the same route, so smaller
   differences are noise.
+- Every static build used about 1.47 of the target's 2 vCPUs (average over the post-page cell at 100
+  connections) while Go and PHP-FPM used 1.9, so the static throughput is probably limited by the network path
+  or the load generator rather than nginx (not tested). Read the static figures as lower bounds.
+- The load generator runs a closed loop (a fixed number of connections, each waiting for its response), so tail
+  latency under saturation is that of a closed system, not of users arriving at a fixed rate.
+- The ratings and "what to pick" are judgements for this kind of site, built on one implementation per stack.
+  The [methodology](methodology.md#what-the-data-supports-and-what-it-does-not) lists what the measurements
+  support on their own.
 - Server mode is deliberately uncached. Real deployments of the Node frameworks would cache or prerender most
   pages, which moves them towards the static rows.
 - Idle memory is taken five seconds after start; the ratings use memory after load, which is 3-5 times higher

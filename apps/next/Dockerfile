@@ -1,7 +1,7 @@
 # Next.js (App Router) target. Build context: repository root.
 #   docker build -f apps/next/Dockerfile --target static -t wfb/next:static .
 #   docker build -f apps/next/Dockerfile --target server -t wfb/next:server .
-FROM node:24.22.3-alpine3.23 AS source
+FROM node:24.22.3-alpine3.23@sha256:3946fb783fdce8a2812136ea694bc95c698c4f4096f3fd18568dc27a8ac389dc AS source
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY apps/next/package.json apps/next/package-lock.json ./
@@ -18,7 +18,7 @@ FROM source AS build-static
 ENV WFB_MODE=static
 RUN node scripts/prepare-mode.mjs static && npx next build
 
-FROM nginx:1.30-alpine AS static
+FROM nginx:1.30-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS static
 COPY shared/nginx/static.conf /etc/nginx/conf.d/default.conf
 COPY shared/public/ /usr/share/nginx/html/
 COPY --from=build-static /app/out/ /usr/share/nginx/html/
@@ -30,7 +30,7 @@ FROM source AS build-server
 ENV WFB_MODE=server
 RUN node scripts/prepare-mode.mjs server && npx next build
 
-FROM node:24.22.3-alpine3.23 AS server
+FROM node:24.22.3-alpine3.23@sha256:3946fb783fdce8a2812136ea694bc95c698c4f4096f3fd18568dc27a8ac389dc AS server
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=8080 HOSTNAME=0.0.0.0
 COPY --from=build-server /app/.next/standalone ./
